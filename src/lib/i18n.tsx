@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 
 export type Lang = "pt" | "en" | "es" | "ar" | "de" | "ru" | "fr" | "it";
 
@@ -623,22 +624,13 @@ function isLang(v: string | null | undefined): v is Lang {
   return !!v && (supportedLangs as string[]).includes(v);
 }
 
-function getLangFromUrl(): Lang | null {
-  if (typeof window === "undefined") return null;
-  const url = new URL(window.location.href);
-  const q = url.searchParams.get("lang");
-  if (isLang(q)) return q;
-  const seg = url.pathname.split("/").filter(Boolean)[0];
-  if (isLang(seg)) return seg;
-  return null;
+export function getLangFromPath(pathname: string): Lang | null {
+  const seg = pathname.split("/").filter(Boolean)[0];
+  return isLang(seg) ? seg : null;
 }
 
-function syncUrlLang(l: Lang) {
-  if (typeof window === "undefined") return;
-  const url = new URL(window.location.href);
-  if (url.searchParams.get("lang") === l) return;
-  url.searchParams.set("lang", l);
-  window.history.replaceState({}, "", url.toString());
+export function pathForLang(l: Lang): string {
+  return l === "pt" ? "/" : `/${l}`;
 }
 
 function detectBrowserLang(): Lang {
@@ -658,41 +650,56 @@ function detectBrowserLang(): Lang {
   return map[primary] || "pt";
 }
 
-function langToHtmlLang(l: Lang) {
+export function langToHtmlLang(l: Lang) {
   return l === "pt" ? "pt-BR" : l;
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("pt");
-  useEffect(() => {
-    const fromUrl = getLangFromUrl();
-    const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
-    const initial: Lang = fromUrl || (isLang(saved) ? saved : detectBrowserLang());
-    setLangState(initial);
-    if (typeof window !== "undefined") localStorage.setItem("lang", initial);
-    syncUrlLang(initial);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const navigate = useNavigate();
+  const langFromPath = getLangFromPath(pathname);
+  const [lang, setLangState] = useState<Lang>(langFromPath ?? "pt");
 
-    const onPop = () => {
-      const l = getLangFromUrl();
-      if (l) {
-        setLangState(l);
-        localStorage.setItem("lang", l);
+  // Route-driven: whenever the URL prefix changes, sync language.
+  useEffect(() => {
+    if (langFromPath) {
+      setLangState(langFromPath);
+      if (typeof window !== "undefined") localStorage.setItem("lang", langFromPath);
+    }
+  }, [langFromPath]);
+
+  // First-visit auto-detect: only when on "/" without a stored preference.
+  useEffect(() => {
+    if (langFromPath) return;
+    const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
+    if (isLang(saved)) {
+      if (saved !== "pt") {
+        navigate({ to: pathForLang(saved), replace: true });
+      } else {
+        setLangState("pt");
       }
-    };
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+      return;
+    }
+    const detected = detectBrowserLang();
+    if (detected !== "pt") {
+      navigate({ to: pathForLang(detected), replace: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.lang = langToHtmlLang(lang);
       document.documentElement.dir = "ltr";
     }
   }, [lang]);
+
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("lang", l);
-    syncUrlLang(l);
+    navigate({ to: pathForLang(l) });
   };
+
   return (
     <I18nContext.Provider value={{ lang, setLang, t: translations[lang] as Dict }}>
       {children}
