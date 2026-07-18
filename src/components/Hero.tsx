@@ -1,126 +1,238 @@
-import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
-  ArrowUpRight,
-  Check,
-  ChevronDown,
+  ExternalLink,
+  Layout,
   ShoppingCart,
-  LayoutTemplate,
   Layers,
   Monitor,
+  Check,
+  Clock,
   Send,
+  Menu,
   Instagram,
   MessageCircle,
 } from "lucide-react";
+import { useState } from "react";
+import logo from "@/assets/gaminza-logo.png.asset.json";
+import p1 from "@/assets/portfolio/1.webp.asset.json";
+import p2 from "@/assets/portfolio/2.webp.asset.json";
+import p3 from "@/assets/portfolio/3.webp.asset.json";
+import p4 from "@/assets/portfolio/4.webp.asset.json";
+import p5 from "@/assets/portfolio/5.webp.asset.json";
+import p6 from "@/assets/portfolio/6.webp.asset.json";
+import pGusttavo from "@/assets/portfolio/gusttavo-lima.png.asset.json";
+import pLoovi from "@/assets/portfolio/loovi.png.asset.json";
+import pMari from "@/assets/portfolio/mari-maria-makeup.png.asset.json";
+import pMetodo from "@/assets/portfolio/metodo-ip.png.asset.json";
+import pWoufx from "@/assets/portfolio/woufx.png.asset.json";
+
+const projects = [
+  { name: "Pablo Marçal", img: pMetodo.url },
+  { name: "Gusttavo Lima", img: pGusttavo.url },
+  { name: "WOUFX", img: pWoufx.url },
+  { name: "Mari Maria Makeup", img: pMari.url },
+  { name: "Loovi", img: pLoovi.url },
+  { name: "Project 1", img: p1.url },
+  { name: "Project 2", img: p2.url },
+  { name: "Project 3", img: p3.url },
+  { name: "Project 4", img: p4.url },
+  { name: "Project 5", img: p5.url },
+  { name: "Project 6", img: p6.url },
+];
+const mid = Math.ceil(projects.length / 2);
+const row1 = [...projects.slice(0, mid), ...projects.slice(0, mid)];
+const row2 = [...projects.slice(mid), ...projects.slice(mid)];
+
+const marqueeItems = [
+  "JavaScript",
+  "PHP Development",
+  "UI/UX Design",
+  "Tailwind CSS",
+  "MySQL Expert",
+  "Next-Gen Web",
+];
 
 function Nav() {
-  const items = ["Serviços", "Portfólio", "Planos", "Contato"];
+  const [open, setOpen] = useState(false);
   return (
-    <header className="fixed left-1/2 top-4 z-50 w-[min(1100px,95%)] -translate-x-1/2 rounded-full border border-border bg-card/80 px-4 py-2 backdrop-blur-md">
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 pl-2">
-          <span className="text-primary text-xl">◆</span>
-          <span className="font-bold tracking-wide">GAMINZA</span>
+    <header className="fixed top-0 left-0 w-full z-50">
+      <nav className="header-pill glass mt-6 md:mt-10">
+        <a href="#home" className="flex items-center gap-3 group">
+          <img
+            src={logo.url}
+            alt="Gaminza"
+            className="h-8 md:h-10 w-auto group-hover:rotate-12 transition-transform"
+          />
+          <span className="text-xl md:text-2xl font-black tracking-tighter uppercase italic">
+            Gaminza
+          </span>
+        </a>
+        <div className="hidden md:flex gap-10 items-center text-xs font-bold uppercase tracking-widest text-gray-400">
+          <a href="#services" className="hover:text-[#4ade80] transition-colors">Serviços</a>
+          <a href="#portfolio" className="hover:text-[#4ade80] transition-colors">Portfólio</a>
+          <a href="#pricing" className="hidden lg:block hover:text-[#4ade80] transition-colors">Planos</a>
+          <a href="#contact" className="hover:text-[#4ade80] transition-colors">Contato</a>
         </div>
-        <nav className="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
-          {items.map((i) => (
-            <a key={i} href={`#${i.toLowerCase()}`} className="hover:text-foreground transition">
-              {i}
-            </a>
-          ))}
-        </nav>
-        <div className="flex items-center gap-2">
-          <button className="hidden items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground md:inline-flex">
-            <span className="text-primary">●</span> Português <ChevronDown className="h-3 w-3" />
+        <div className="flex items-center gap-4">
+          <a
+            href="#contact"
+            className="hidden sm:block px-6 py-2 bg-white text-black text-xs font-black rounded-full uppercase transition-all hover:bg-[#4ade80]"
+          >
+            Iniciar Projeto
+          </a>
+          <button className="md:hidden text-white" onClick={() => setOpen(!open)}>
+            <Menu />
           </button>
-          <Button size="sm" className="rounded-full">Iniciar Projeto</Button>
         </div>
-      </div>
+      </nav>
+      {open && (
+        <div className="absolute top-full left-0 w-full glass mt-2 p-6 flex flex-col gap-4 text-center font-bold uppercase tracking-widest text-sm z-40">
+          <a href="#services" onClick={() => setOpen(false)}>Serviços</a>
+          <a href="#portfolio" onClick={() => setOpen(false)}>Portfólio</a>
+          <a href="#pricing" onClick={() => setOpen(false)}>Planos</a>
+          <a href="#contact" onClick={() => setOpen(false)}>Contato</a>
+        </div>
+      )}
     </header>
   );
 }
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden px-6 pt-40 pb-24 lg:px-16">
-      <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[120px]" />
-      <div className="pointer-events-none absolute right-0 top-1/2 h-[400px] w-[400px] rounded-full bg-accent/10 blur-[120px]" />
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs text-muted-foreground">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" /> AGÊNCIA DIGITAL
-        </div>
-        <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-end">
-          <h1 className="text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl lg:text-8xl">
-            DESIGN QUE<br />TRANSFORMA<br />
-            <span className="bg-gradient-to-b from-foreground/40 to-foreground/5 bg-clip-text text-transparent">
-              PRÓXIMO NÍVEL.
-            </span>
-          </h1>
-          <div className="space-y-6">
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Websites, Landing Pages e Sistemas que unem estética premium com engenharia de alta performance para escalar seu negócio.
+    <section id="home" className="min-h-screen flex items-center pt-24 pb-12">
+      <div className="container mx-auto px-6">
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-8">
+            <div className="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#4ade80]/20 bg-[#4ade80]/5">
+              <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
+              <span className="text-[#4ade80] font-bold uppercase tracking-widest text-[10px]">
+                Development Studio
+              </span>
+            </div>
+            <h1 className="hero-title mb-6">
+              <span className="text-reveal">Design que</span>
+              <span className="text-reveal">Transforma</span>
+              <span className="text-outline">Próximo Nível.</span>
+            </h1>
+            <div className="flex flex-wrap gap-4 mt-10">
+              <a href="#contact" className="btn-premium">
+                <span>Iniciar Projeto</span>
+                <ArrowRight className="w-5 h-5" />
+              </a>
+              <a
+                href="#portfolio"
+                className="px-8 py-4 glass rounded-2xl font-bold hover:bg-white/5 transition-all flex items-center gap-2 group"
+              >
+                Ver Portfólio
+                <ExternalLink className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
+              </a>
+            </div>
+          </div>
+          <div className="lg:col-span-4 lg:pl-12 flex flex-col gap-10">
+            <p className="text-gray-400 text-lg md:text-xl leading-relaxed border-l-2 border-[#4ade80]/30 pl-6 py-2">
+              Websites, Landing Pages e Sistemas que unem estética premium com engenharia
+              de alta performance para escalar seu negócio.
             </p>
-            <div className="flex gap-8 border-t border-border pt-4">
-              <div>
-                <div className="text-3xl font-bold text-primary">+1.600</div>
-                <div className="text-xs text-muted-foreground">projetos entregues</div>
+            <div className="grid grid-cols-2 gap-6">
+              <div className="glass p-4 rounded-2xl">
+                <span className="text-2xl font-black block text-[#4ade80]">+1.600</span>
+                <span className="text-[10px] uppercase font-bold tracking-widest text-gray-500">
+                  Projetos Realizados
+                </span>
               </div>
-              <div>
-                <div className="text-3xl font-bold text-accent">99%</div>
-                <div className="text-xs text-muted-foreground">satisfação</div>
+              <div className="glass p-4 rounded-2xl">
+                <span className="text-2xl font-black block text-[#6366f1]">99%</span>
+                <span className="text-[10px] uppercase font-bold tracking-widest text-gray-500">
+                  Satisfação
+                </span>
               </div>
             </div>
           </div>
-        </div>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Button className="rounded-full px-6">Iniciar Projeto <ArrowRight className="h-4 w-4" /></Button>
-          <Button variant="outline" className="rounded-full border-border bg-transparent px-6">
-            Ver Portfólio <ArrowUpRight className="h-4 w-4" />
-          </Button>
         </div>
       </div>
     </section>
   );
 }
 
-const services = [
-  { icon: LayoutTemplate, title: "Landing Pages", desc: "Páginas de alta conversão otimizadas para transformar visitantes em vendas.", tags: ["Alta Conversão", "SEO Ready"] },
-  { icon: ShoppingCart, title: "E-commerces", desc: "Lojas virtuais completas com integração de pagamentos e gestão de estoque.", tags: ["Pagamentos Seguros", "Gestão Completa"] },
-  { icon: Layers, title: "Web Plataformas", desc: "Sistemas web personalizados com dashboards, painéis e integrações sob medida.", tags: ["APIs Customizadas", "Segurança Avançada"] },
-  { icon: Monitor, title: "Sites", desc: "Sites institucionais elegantes com identidade visual marcante. Design premium e otimizado.", tags: ["Design Premium", "100% Responsivo"] },
-];
+type ServiceProps = {
+  icon: React.ReactNode;
+  color: string;
+  title: string;
+  desc: string;
+  features: string[];
+};
+
+function ServiceCard({ icon, color, title, desc, features }: ServiceProps) {
+  return (
+    <div className="premium-card group">
+      <div
+        className="w-16 h-16 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform"
+        style={{ backgroundColor: `${color}1a`, color }}
+      >
+        {icon}
+      </div>
+      <h4 className="text-2xl font-bold mb-4">{title}</h4>
+      <p className="text-gray-500 text-sm leading-relaxed mb-6">{desc}</p>
+      <ul className="text-xs space-y-2 text-gray-400">
+        {features.map((f) => (
+          <li key={f} className="flex items-center gap-2">
+            <Check className="w-3 h-3" style={{ color }} /> {f}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 function Services() {
   return (
-    <section id="serviços" className="px-6 py-24 lg:px-16">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-4 text-xs tracking-widest text-muted-foreground">NOSSA EXPERTISE</div>
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="text-4xl font-bold leading-tight sm:text-5xl">
-            Serviços focados em<br />
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Crescimento</span>
-          </h2>
-          <p className="max-w-md text-sm text-muted-foreground">
-            Unimos design excepcional, tecnologia de ponta e estratégia para entregar projetos que ranqueiam, engajam e convertem.
+    <section id="services" className="py-20 md:py-32 relative">
+      <div className="container mx-auto px-6">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+          <div className="max-w-2xl">
+            <h2 className="text-[#4ade80] font-bold uppercase tracking-widest text-sm mb-4">
+              Nossa Expertise
+            </h2>
+            <h3 className="text-4xl md:text-6xl font-bold leading-tight">
+              Serviços focados em
+              <br />
+              <span className="text-gradient">Crescimento</span>
+            </h3>
+          </div>
+          <p className="text-gray-500 md:w-1/3 mb-4">
+            Utilizamos as tecnologias mais modernas do mercado para garantir que seu site
+            seja rápido, seguro e escalável.
           </p>
         </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s) => (
-            <div key={s.title} className="group rounded-2xl border border-border bg-card p-6 transition hover:border-primary/50">
-              <div className="mb-6 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-secondary text-primary">
-                <s.icon className="h-5 w-5" />
-              </div>
-              <h3 className="text-lg font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-              <ul className="mt-4 space-y-1.5 text-xs text-muted-foreground">
-                {s.tags.map((t) => (
-                  <li key={t} className="flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-primary" /> {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <ServiceCard
+            icon={<Layout className="w-8 h-8" />}
+            color="#4ade80"
+            title="Landing Pages"
+            desc="Páginas de alta conversão otimizadas para transformar visitantes em clientes fiéis. Design focado em UX e copywriting persuasivo."
+            features={["Alta Conversão", "Mobile First"]}
+          />
+          <ServiceCard
+            icon={<ShoppingCart className="w-8 h-8" />}
+            color="#6366f1"
+            title="E-commerces"
+            desc="Lojas virtuais robustas e escaláveis. Gestão de inventário, integração de pagamentos e experiência de compra fluida."
+            features={["Pagamentos Seguros", "Dashboard Admin"]}
+          />
+          <ServiceCard
+            icon={<Layers className="w-8 h-8" />}
+            color="#a855f7"
+            title="Web Plataformas"
+            desc="Sistemas web complexos e personalizados. Portais, SaaS e dashboards corporativos com arquitetura escalável."
+            features={["APIs Customizadas", "Segurança Enterprise"]}
+          />
+          <ServiceCard
+            icon={<Monitor className="w-8 h-8" />}
+            color="#3b82f6"
+            title="Sites"
+            desc="Sites institucionais modernos para empresas que buscam autoridade digital. Design responsivo, veloz e totalmente personalizado."
+            features={["Design Exclusivo", "SEO Otimizado"]}
+          />
         </div>
       </div>
     </section>
@@ -128,42 +240,61 @@ function Services() {
 }
 
 function Marquee() {
-  const techs = ["JAVASCRIPT", "PHP DEVELOPMENT", "UI/UX DESIGN", "TAILWIND CSS", "REACT", "NEXT.JS"];
+  const items = [...marqueeItems, ...marqueeItems];
   return (
-    <div className="overflow-hidden border-y border-border py-8">
-      <div className="flex animate-[marquee_30s_linear_infinite] gap-16 whitespace-nowrap px-8 text-3xl font-black text-muted-foreground/30 sm:text-5xl">
-        {[...techs, ...techs].map((t, i) => (
-          <span key={i}>{t}</span>
+    <div className="py-12 border-y border-white/5 overflow-hidden">
+      <div className="flex gap-20 whitespace-nowrap animate-marquee">
+        {items.map((it, i) => (
+          <span
+            key={i}
+            className="text-4xl md:text-6xl font-black text-white/10 uppercase tracking-tighter"
+          >
+            {it}
+          </span>
         ))}
       </div>
-      <style>{`@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }`}</style>
     </div>
   );
 }
 
 function Portfolio() {
-  const items = [
-    "from-blue-900 to-blue-600",
-    "from-red-900 to-rose-700",
-    "from-slate-900 to-slate-700",
-    "from-amber-800 to-orange-600",
-    "from-slate-800 to-zinc-700",
-    "from-amber-900 to-yellow-700",
-    "from-emerald-900 to-lime-700",
-    "from-purple-900 to-fuchsia-700",
-  ];
   return (
-    <section id="portfólio" className="px-6 py-24 lg:px-16">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-4 text-xs tracking-widest text-muted-foreground">PORTFÓLIO</div>
-        <h2 className="text-4xl font-bold sm:text-5xl">
-          Projetos que<br />
-          <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Impactam</span>
-        </h2>
-        <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {items.map((g, i) => (
-            <div key={i} className={`aspect-[4/3] rounded-2xl bg-gradient-to-br ${g} border border-border`} />
-          ))}
+    <section id="portfolio" className="py-20 md:py-32 bg-[#080808]">
+      <div className="container mx-auto px-6">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+          <div>
+            <h2 className="text-[#4ade80] font-bold uppercase tracking-widest text-sm mb-4">
+              Portfólio
+            </h2>
+            <h3 className="text-4xl md:text-6xl font-bold">
+              Projetos que <br />
+              <span className="text-gradient">Impactam</span>
+            </h3>
+          </div>
+        </div>
+      </div>
+      <div className="mt-10 overflow-hidden">
+        <div className="portfolio-marquee-wrapper">
+          <div className="portfolio-marquee-track marquee-left">
+            {row1.map((p, i) => (
+              <div key={i} className="portfolio-card-marquee group">
+                <img src={p.img} loading="lazy" alt={p.name} />
+                <div className="portfolio-overlay">
+                  <h4 className="text-xl font-bold text-white mb-2">{p.name}</h4>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="portfolio-marquee-track marquee-right">
+            {row2.map((p, i) => (
+              <div key={i} className="portfolio-card-marquee group">
+                <img src={p.img} loading="lazy" alt={p.name} />
+                <div className="portfolio-overlay">
+                  <h4 className="text-xl font-bold text-white mb-2">{p.name}</h4>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -172,23 +303,40 @@ function Portfolio() {
 
 function Process() {
   const steps = [
-    { n: "01", t: "Estratégia & UX", d: "Analisamos o mercado e desenhamos a jornada ideal antes de escrever uma linha de código." },
-    { n: "02", t: "Design de Elite", d: "Criamos interfaces exclusivas com foco em estética premium e usabilidade impecável." },
-    { n: "03", t: "Desenvolvimento", d: "Transformamos o design em código de alta performance, seguro, escalável e otimizado." },
+    {
+      title: "Estratégia & UX",
+      desc: "Analisamos seu mercado e desenhamos a jornada ideal para o seu usuário.",
+    },
+    {
+      title: "Design de Elite",
+      desc: "Criamos interfaces exclusivas com foco em estética premium e conversão.",
+    },
+    {
+      title: "Desenvolvimento",
+      desc: "Transformamos o design em código performático, seguro e pronto para escalar seu negócio.",
+    },
   ];
   return (
-    <section className="px-6 py-24 lg:px-16">
-      <div className="mx-auto max-w-7xl text-center">
-        <div className="mb-4 text-xs tracking-widest text-primary">COMO TRABALHAMOS</div>
-        <h2 className="text-4xl font-bold sm:text-5xl">
-          O Processo <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Gaminza</span>
-        </h2>
-        <div className="mt-16 grid gap-10 text-left md:grid-cols-3">
-          {steps.map((s) => (
-            <div key={s.n}>
-              <div className="mb-3 text-xs text-primary">{s.n}</div>
-              <h3 className="mb-3 text-xl font-semibold">{s.t}</h3>
-              <p className="text-sm text-muted-foreground">{s.d}</p>
+    <section id="process" className="py-20 md:py-32">
+      <div className="container mx-auto px-6">
+        <div className="max-w-4xl mx-auto text-center mb-16 md:mb-24">
+          <h2 className="text-[#4ade80] font-bold uppercase tracking-widest text-sm mb-4">
+            Como Trabalhamos
+          </h2>
+          <h3 className="text-4xl md:text-5xl font-bold">
+            O Processo <span className="text-gradient">Gaminza</span>
+          </h3>
+        </div>
+        <div className="grid md:grid-cols-3 gap-12 relative">
+          {steps.map((s, i) => (
+            <div key={i} className="relative z-10">
+              <div className="text-8xl font-black text-white/5 absolute -top-10 -left-6 z-0">
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <div className="relative z-10">
+                <h4 className="text-2xl font-bold mb-4">{s.title}</h4>
+                <p className="text-gray-500 leading-relaxed">{s.desc}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -197,65 +345,143 @@ function Process() {
   );
 }
 
-function Pricing() {
-  const plans = [
-    {
-      name: "PRO", type: "Landing Page", accent: "purple",
-      desc: "Uma página focada em conversão. Ideal para lançamentos rápidos e campanhas.",
-      delivery: "Entrega em 7 dias",
-      features: ["Design responsivo focado em conversão", "Estrutura de landing pré-formatada", "Integração com formulário de contato", "Blog para engajamento avançada", "SEO on-page essencial"],
-      btn: "bg-purple-500 hover:bg-purple-600 text-white", ring: "border-border",
-    },
-    {
-      name: "ESPECIAL", type: "Site Institucional", accent: "primary", featured: true,
-      desc: "Para empresas que precisam de credibilidade e presença institucional. A escolha de quem quer crescer com propósito.",
-      delivery: "Entrega em até 15 dias",
-      features: ["Tudo do plano PRO", "Até 5 páginas (Home, Sobre, Serviços, Contato...)", "Estrutura profissional de navegação", "SEO básico (Google)", "Integração com API", "Design completo e personalizado", "Criação de Copy", "Suporte 24/7 mensal"],
-      btn: "bg-primary hover:bg-primary/90 text-primary-foreground", ring: "border-primary shadow-[0_0_60px_-10px_hsl(90_80%_50%/0.5)]",
-    },
-    {
-      name: "ELITE", type: "Web Plataforma", accent: "amber",
-      desc: "Sistemas web sob medida: dashboards, painéis, áreas de membros e ferramentas exclusivas.",
-      delivery: "Entrega em 45+ dias",
-      features: ["Tudo do plano ESPECIAL", "Área de Membros / Painel do usuário", "Integração com pagamentos", "Consultoria estratégica dedicada", "Configurações de infra", "Painel de vendas", "Treinamento pós-lançamento"],
-      btn: "bg-amber-500 hover:bg-amber-600 text-black", ring: "border-border",
-    },
-  ];
+type PlanProps = {
+  name: string;
+  sub: string;
+  desc: string;
+  delivery: string;
+  color: string;
+  features: string[];
+  featured?: boolean;
+  performance?: string;
+  delay?: number;
+};
+
+function PricingCard({ name, sub, desc, delivery, color, features, featured, performance }: PlanProps) {
+  const wrapClasses = featured
+    ? "glass p-10 rounded-[3.5rem] relative group border-2 transition-all duration-500 lg:scale-110 z-30"
+    : "glass p-10 rounded-[3.5rem] relative overflow-hidden group border transition-all duration-500 lg:scale-95 lg:opacity-80 hover:opacity-100 hover:scale-100 z-10";
   return (
-    <section id="planos" className="px-6 py-24 lg:px-16">
-      <div className="mx-auto max-w-7xl">
-        <div className="text-center">
-          <div className="mb-4 text-xs tracking-widest text-muted-foreground">PLANOS DISPONÍVEIS</div>
-          <h2 className="text-4xl font-bold sm:text-5xl">
-            Um investimento que<br />
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">traz resultados.</span>
+    <div
+      className={wrapClasses}
+      style={{
+        borderColor: featured ? color : `${color}33`,
+        boxShadow: featured ? `0 20px 60px ${color}33` : undefined,
+      }}
+    >
+      {featured && <div className="featured-badge">Mais escolhido 🔥</div>}
+      <div className="relative z-10">
+        <h3 className="text-3xl font-black uppercase mb-4">{name}</h3>
+        <p className={`${featured ? "text-gray-100" : "text-gray-300"} font-bold mb-2`}>
+          {sub}
+        </p>
+        <p className={`${featured ? "text-gray-400" : "text-gray-500"} text-sm mb-6 leading-relaxed`}>
+          {desc}
+        </p>
+        <div className="mb-10 text-sm font-bold flex items-center gap-2" style={{ color }}>
+          <Clock className="w-4 h-4" /> {delivery}
+        </div>
+        <a
+          href="#contact"
+          className="flex items-center justify-center w-full py-5 font-black uppercase tracking-widest rounded-2xl hover:scale-[1.03] transition-all mb-10 text-xs text-center px-4"
+          style={{
+            backgroundColor: color,
+            color: "#000",
+            boxShadow: `0 10px 30px ${color}4d`,
+          }}
+        >
+          QUERO ESSE PLANO
+        </a>
+        {performance && (
+          <div
+            className="text-[10px] font-black uppercase tracking-widest mb-6 flex items-center gap-2"
+            style={{ color }}
+          >
+            <span>{performance}</span>
+          </div>
+        )}
+        <ul className="space-y-4 text-sm">
+          {features.map((f) => (
+            <li
+              key={f}
+              className={`flex items-start gap-3 ${featured ? "text-gray-100" : "text-gray-400"}`}
+            >
+              <Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color }} />
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function Pricing() {
+  return (
+    <section id="pricing" className="py-20 md:py-32 relative">
+      <div className="container mx-auto px-6 text-white">
+        <div className="text-center mb-20">
+          <span className="inline-block px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-bold uppercase tracking-[0.2em] mb-6">
+            Planos Disponíveis
+          </span>
+          <h2 className="text-4xl md:text-6xl font-black mb-6">
+            Um investimento que <br />
+            <span className="text-gradient">traz resultados.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground">
-            Cada projeto é feito sob medida para você. Veja como podemos te ajudar.
+          <p className="text-gray-500 max-w-2xl mx-auto text-lg italic">
+            Dê o passo certo para dobrar suas vendas com a solução ideal!
           </p>
         </div>
-        <div className="mt-16 grid items-start gap-6 lg:grid-cols-3">
-          {plans.map((p) => (
-            <div key={p.name} className={`relative rounded-3xl border ${p.ring} bg-card p-8 ${p.featured ? "lg:-mt-6 lg:mb-0" : "lg:mt-6"}`}>
-              {p.featured && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-bold text-primary-foreground">
-                  MAIS ESCOLHIDO ★
-                </div>
-              )}
-              <div className="text-2xl font-bold">{p.name}</div>
-              <div className="mt-1 text-sm text-muted-foreground">{p.type}</div>
-              <p className="mt-4 text-sm text-muted-foreground">{p.desc}</p>
-              <div className="mt-4 flex items-center gap-2 text-sm text-primary">⚡ {p.delivery}</div>
-              <Button className={`mt-6 w-full rounded-full ${p.btn}`}>QUERO ESSE PLANO</Button>
-              <ul className="mt-6 space-y-3 border-t border-border pt-6 text-sm">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-muted-foreground">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="grid lg:grid-cols-3 gap-8 lg:gap-4 max-w-7xl mx-auto items-center py-10">
+          <PricingCard
+            name="PRO"
+            sub="Landing Page"
+            desc="Uma página focada em gerar leads e vendas rápidas. Ideal para campanhas e tráfego pago."
+            delivery="Entrega em até 7 dias"
+            color="#b166ff"
+            features={[
+              "Design estratégico (foco em conversão)",
+              "Estrutura de landing page (headline, CTA, provas)",
+              "Integração com qualquer forma de contato",
+              "Responsivo (mobile perfeito)",
+              "Otimização de velocidade",
+            ]}
+          />
+          <PricingCard
+            featured
+            name="ESPECIAL"
+            sub="Site Institucional"
+            desc="Seu negócio com presença profissional e autoridade online. Ideal para empresas que querem se posicionar."
+            delivery="Entrega em até 12 dias"
+            color="#ccff00"
+            features={[
+              "Tudo do plano PRO",
+              "Até 5 páginas (Home, Sobre, Serviços, Contato...)",
+              "Estrutura profissional de navegação",
+              "SEO básico (Google)",
+              "Integração com APIs",
+              "Design completo e personalizado",
+              "Criação da Copy",
+              "Suporte 30 Dias",
+            ]}
+          />
+          <PricingCard
+            name="ELITE"
+            sub="E-commerce / Plataforma"
+            desc="Sistema completo para vender online todos os dias. Ideal para quem quer faturar alto e escalar."
+            delivery="Entrega em até 20 dias"
+            color="#facc15"
+            performance="💎 Máxima performance e escalabilidade"
+            features={[
+              "Tudo do plano ESPECIAL",
+              "Loja / Plataforma virtual completa",
+              "Integração com pagamentos",
+              "Carrinho + checkout otimizado",
+              "Configuração de frete",
+              "Painel de Gestão",
+              "Treinamento rápido de uso",
+            ]}
+          />
         </div>
       </div>
     </section>
@@ -264,58 +490,125 @@ function Pricing() {
 
 function Contact() {
   return (
-    <section id="contato" className="px-6 py-24 lg:px-16">
-      <div className="mx-auto max-w-7xl rounded-3xl border border-border bg-card/50 p-8 md:p-12">
-        <div className="grid gap-10 lg:grid-cols-2">
+    <section id="contact" className="py-20 bg-[#050505] border-t border-white/5">
+      <div className="container mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div>
-            <div className="mb-4 text-xs tracking-widest text-primary">INICIE AGORA</div>
-            <h2 className="text-4xl font-bold sm:text-5xl">
-              Vamos construir algo<br />
-              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Épico?</span>
+            <span className="inline-block px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-bold uppercase tracking-[0.2em] mb-6">
+              Inicie Agora
+            </span>
+            <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1]">
+              Vamos construir algo <br />
+              <span className="text-gradient">Épico?</span>
             </h2>
-            <p className="mt-4 text-sm text-muted-foreground">
-              Deixe a gente transformar sua ideia em um fenômeno digital de alta performance.
+            <p className="text-gray-500 text-base mb-10 max-w-md">
+              Estamos prontos para transformar sua visão em uma plataforma digital de alta
+              performance.
             </p>
-            <div className="mt-8 space-y-3">
-              {[
-                { icon: Instagram, label: "INSTAGRAM", value: "@gaminzadigital", color: "bg-purple-500/20 text-purple-400" },
-                { icon: MessageCircle, label: "WHATSAPP", value: "+55 35 99138-7493", color: "bg-emerald-500/20 text-emerald-400" },
-                { icon: Send, label: "TELEGRAM", value: "@gaminzadigital", color: "bg-sky-500/20 text-sky-400" },
-              ].map((c) => (
-                <div key={c.label} className="flex items-center gap-4 rounded-2xl border border-border bg-background/50 p-4">
-                  <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${c.color}`}>
-                    <c.icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] tracking-widest text-muted-foreground">{c.label}</div>
-                    <div className="text-sm font-medium">{c.value}</div>
-                  </div>
+            <div className="space-y-5">
+              <a
+                href="https://www.instagram.com/gaminzadigital"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center p-4 glass rounded-3xl hover:border-[#a855f7]/50 hover:bg-white/5 transition-all group hover:-translate-y-2 duration-300"
+              >
+                <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-[#a855f7] shrink-0 mr-5 group-hover:bg-[#a855f7]/20 transition-all">
+                  <Instagram className="w-6 h-6" />
                 </div>
-              ))}
+                <div>
+                  <p className="text-gray-500 text-xs font-bold uppercase tracking-widest leading-none mb-1">
+                    Instagram
+                  </p>
+                  <p className="text-base md:text-lg font-bold">@gaminzadigital</p>
+                </div>
+              </a>
+              <a
+                href="https://wa.me/5538991387495"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center p-4 glass rounded-3xl hover:border-green-500/50 hover:bg-white/5 transition-all group hover:-translate-y-2 duration-300"
+              >
+                <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-green-500 shrink-0 mr-5 group-hover:bg-green-500/20 transition-all">
+                  <MessageCircle className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-gray-500 text-xs font-bold uppercase tracking-widest leading-none mb-1">
+                    WhatsApp
+                  </p>
+                  <p className="text-base md:text-lg font-bold">+55 38 99138-7495</p>
+                </div>
+              </a>
+              <a
+                href="https://t.me/gaminzadigital"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center p-4 glass rounded-3xl hover:border-blue-500/50 hover:bg-white/5 transition-all group hover:-translate-y-2 duration-300"
+              >
+                <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-blue-400 shrink-0 mr-5 group-hover:bg-blue-400/20 transition-all">
+                  <Send className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-gray-500 text-xs font-bold uppercase tracking-widest leading-none mb-1">
+                    Telegram
+                  </p>
+                  <p className="text-base md:text-lg font-bold">@gaminzadigital</p>
+                </div>
+              </a>
             </div>
           </div>
-          <form className="space-y-4">
-            {[
-              { l: "NOME", p: "Nome" },
-              { l: "E-MAIL", p: "E-mail" },
-            ].map((f) => (
-              <div key={f.l}>
-                <label className="mb-1 block text-[10px] tracking-widest text-muted-foreground">{f.l}</label>
-                <input placeholder={f.p} className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm outline-none focus:border-primary" />
+          <div className="glass p-6 md:p-10 rounded-3xl relative">
+            <form
+              className="space-y-8 relative z-10"
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert("Mensagem enviada!");
+              }}
+            >
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase text-gray-500 ml-1">Nome</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Nome"
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
+                />
               </div>
-            ))}
-            <div>
-              <label className="mb-1 block text-[10px] tracking-widest text-muted-foreground">TELEFONE</label>
-              <input placeholder="(11) 90000-0000" className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm outline-none focus:border-primary" />
-            </div>
-            <div>
-              <label className="mb-1 block text-[10px] tracking-widest text-muted-foreground">MENSAGEM</label>
-              <textarea rows={4} placeholder="Conte um pouco sobre seu projeto..." className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm outline-none focus:border-primary" />
-            </div>
-            <Button className="w-full rounded-xl bg-foreground py-6 text-background hover:bg-foreground/90">
-              ENVIAR MENSAGEM <Send className="h-4 w-4" />
-            </Button>
-          </form>
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase text-gray-500 ml-1">E-mail</label>
+                <input
+                  type="email"
+                  required
+                  placeholder="E-mail"
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telefone</label>
+                <input
+                  type="tel"
+                  required
+                  placeholder="Telefone"
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase text-gray-500 ml-1">Mensagem</label>
+                <textarea
+                  required
+                  rows={4}
+                  placeholder="Conte um pouco sobre sua ideia..."
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl hover:bg-[#4ade80] transition-all flex justify-center items-center gap-3"
+              >
+                <span>Enviar Mensagem</span>
+                <Send className="w-5 h-5" />
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -324,19 +617,49 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-border px-6 py-8 lg:px-16">
-      <div className="pointer-events-none absolute right-0 top-0 h-40 w-1/2 bg-gradient-to-l from-primary/20 to-transparent blur-3xl" />
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
-        <div className="flex items-center gap-2">
-          <span className="text-primary text-xl">◆</span>
-          <span className="font-bold">GAMINZA</span>
+    <footer className="py-20 border-t border-white/5">
+      <div className="container mx-auto px-6">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-12">
+          <a href="#home" className="flex items-center gap-3 group">
+            <img
+              src={logo.url}
+              alt="Gaminza"
+              className="h-8 w-auto grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all"
+            />
+            <span className="text-xl font-black tracking-tighter uppercase opacity-50 group-hover:opacity-100 transition-all">
+              Gaminza
+            </span>
+          </a>
+          <div className="flex gap-10 text-xs font-bold uppercase tracking-widest text-gray-500">
+            <a
+              href="https://www.instagram.com/gaminzadigital"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 hover:text-white transition-colors"
+            >
+              <Instagram className="w-4 h-4" /> Instagram
+            </a>
+            <a
+              href="https://wa.me/5538991387495"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 hover:text-white transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" /> WhatsApp
+            </a>
+            <a
+              href="https://t.me/gaminzadigital"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 hover:text-white transition-colors"
+            >
+              <Send className="w-4 h-4" /> Telegram
+            </a>
+          </div>
+          <p className="text-gray-600 text-[10px] uppercase font-bold tracking-[0.2em]">
+            © {new Date().getFullYear()} Gaminza — Todos os direitos reservados.
+          </p>
         </div>
-        <div className="flex gap-6 text-xs text-muted-foreground">
-          <a href="#" className="flex items-center gap-1.5"><Instagram className="h-3.5 w-3.5" /> Instagram</a>
-          <a href="#" className="flex items-center gap-1.5"><MessageCircle className="h-3.5 w-3.5" /> WhatsApp</a>
-          <a href="#" className="flex items-center gap-1.5"><Send className="h-3.5 w-3.5" /> Telegram</a>
-        </div>
-        <div className="text-xs text-muted-foreground">© 2024 Gaminza — Todos os direitos reservados.</div>
       </div>
     </footer>
   );
@@ -344,16 +667,23 @@ function Footer() {
 
 export function Hero() {
   return (
-    <>
+    <div className="bg-[#050505] text-white min-h-screen relative">
+      <div className="fixed inset-0 pointer-events-none -z-10 bg-black">
+        <div className="bg-grid" />
+        <div className="blob blob-1 animate-pulse-slow" />
+        <div className="blob blob-2 animate-pulse-slow" style={{ animationDelay: "3s" }} />
+      </div>
       <Nav />
-      <HeroSection />
-      <Services />
-      <Marquee />
-      <Portfolio />
-      <Process />
-      <Pricing />
-      <Contact />
+      <main>
+        <HeroSection />
+        <Services />
+        <Marquee />
+        <Portfolio />
+        <Process />
+        <Pricing />
+        <Contact />
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }
