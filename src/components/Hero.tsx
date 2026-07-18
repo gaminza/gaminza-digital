@@ -5,16 +5,14 @@ import {
   ShoppingCart,
   Layers,
   Monitor,
-  Check,
-  Send,
   Menu,
   Instagram,
   ChevronDown,
+  X,
 } from "lucide-react";
 import { FaWhatsapp, FaTelegram } from "react-icons/fa";
 import { FlagIcon } from "@/components/FlagIcon";
-import { PhoneInput } from "react-international-phone";
-import "react-international-phone/style.css";
+import { ContactForm } from "@/components/ContactForm";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useI18n, type Lang } from "@/lib/i18n";
 import logo from "@/assets/gaminza-logo.png.asset.json";
