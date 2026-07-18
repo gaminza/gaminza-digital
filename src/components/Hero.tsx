@@ -633,6 +633,24 @@ function Contact() {
                   </div>
                 </div>
               </div>
+
+              <div
+                className={`overflow-hidden transition-all duration-500 ${
+                  status === "error" ? "max-h-24 opacity-100 mt-2" : "max-h-0 opacity-0"
+                }`}
+              >
+                <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400">
+                  <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center shrink-0">
+                    <span className="font-black">!</span>
+                  </div>
+                  <div>
+                    <p className="font-bold text-sm">Não foi possível enviar.</p>
+                    <p className="text-xs text-red-400/80">
+                      Tente novamente ou fale pelo WhatsApp.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </form>
           </div>
         </div>
