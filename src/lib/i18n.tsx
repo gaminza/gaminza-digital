@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Lang = "pt" | "en" | "es" | "ar" | "de";
+export type Lang = "pt" | "en" | "es" | "ar" | "de" | "ru";
 
 export const translations = {
   pt: {
@@ -378,6 +378,81 @@ export const translations = {
     },
     footer: { rights: "Alle Rechte vorbehalten." },
   },
+  ru: {
+    nav: { services: "Услуги", portfolio: "Портфолио", contact: "Контакты", start: "Начать проект" },
+    hero: {
+      badge: "Development Studio",
+      title1: "Дизайн, который",
+      title2: "Трансформирует",
+      title3: "Новый уровень.",
+      cta: "Начать проект",
+      portfolio: "Смотреть портфолио",
+      desc: "Сайты, лендинги и системы, сочетающие премиальную эстетику и высокопроизводительную инженерию для масштабирования вашего бизнеса.",
+      stat1: "Реализованных проектов",
+      stat2: "Довольных клиентов",
+    },
+    services: {
+      kicker: "Наша экспертиза",
+      title1: "Услуги, ориентированные на",
+      title2: "Рост",
+      desc: "Мы используем самые современные технологии, чтобы ваш сайт был быстрым, безопасным и масштабируемым.",
+      landing: {
+        title: "Лендинги",
+        desc: "Высококонверсионные страницы, превращающие посетителей в лояльных клиентов. Дизайн с фокусом на UX и убедительный копирайтинг.",
+        f: ["Высокая конверсия", "Mobile First"],
+      },
+      ecom: {
+        title: "Интернет-магазины",
+        desc: "Надёжные и масштабируемые онлайн-магазины. Управление складом, интеграция платежей и плавный процесс покупки.",
+        f: ["Безопасные платежи", "Панель админа"],
+      },
+      platform: {
+        title: "Веб-платформы",
+        desc: "Сложные и индивидуальные веб-системы. Порталы, SaaS и корпоративные дашборды с масштабируемой архитектурой.",
+        f: ["Кастомные API", "Enterprise-безопасность"],
+      },
+      sites: {
+        title: "Сайты",
+        desc: "Современные корпоративные сайты для компаний, стремящихся к цифровому авторитету. Адаптивный, быстрый и полностью индивидуальный дизайн.",
+        f: ["Эксклюзивный дизайн", "SEO-оптимизация"],
+      },
+    },
+    portfolio: { kicker: "Портфолио", title1: "Проекты, которые", title2: "Впечатляют" },
+    process: {
+      kicker: "Как мы работаем",
+      title1: "Процесс",
+      title2: "Gaminza",
+      steps: [
+        { title: "Стратегия и UX", desc: "Мы анализируем ваш рынок и проектируем идеальный путь для вашего пользователя." },
+        { title: "Элитный дизайн", desc: "Создаём эксклюзивные интерфейсы с фокусом на премиальную эстетику и конверсию." },
+        { title: "Разработка", desc: "Превращаем дизайн в производительный, безопасный код, готовый масштабировать ваш бизнес." },
+      ],
+    },
+    contact: {
+      badge: "Начать сейчас",
+      title1: "Создадим что-то",
+      title2: "Эпичное?",
+      desc: "Мы готовы превратить ваше видение в высокопроизводительную цифровую платформу.",
+      name: "Имя",
+      email: "Эл. почта",
+      prefer: "Как вам удобнее получить наш ответ?",
+      phone: "Телефон",
+      telegram: "Telegram",
+      telegramPlaceholder: "@вашлогин",
+      message: "Сообщение",
+      messagePlaceholder: "Расскажите немного о вашей идее...",
+      send: "Отправить сообщение",
+      sending: "Отправка...",
+      retry: "Попробовать снова",
+      errorTitle: "Не удалось отправить.",
+      errorDesc: "Попробуйте ещё раз или напишите нам в WhatsApp.",
+      successTitle: "Сообщение отправлено!",
+      successDesc: "Мы свяжемся с вами в ближайшее время. А пока можете написать нам напрямую в WhatsApp.",
+      sendAnother: "Отправить другое сообщение",
+      notInformed: "Не указано",
+    },
+    footer: { rights: "Все права защищены." },
+  },
 };
 
 type Dict = typeof translations.pt;
@@ -388,14 +463,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("pt");
   useEffect(() => {
     const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
-    if (saved === "pt" || saved === "en" || saved === "es" || saved === "ar" || saved === "de") setLangState(saved);
+    if (["pt", "en", "es", "ar", "de", "ru"].includes(saved as string)) setLangState(saved as Lang);
   }, []);
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("lang", l);
     if (typeof document !== "undefined") {
       document.documentElement.lang =
-        l === "pt" ? "pt-BR" : l === "es" ? "es" : l === "ar" ? "ar" : l === "de" ? "de" : "en";
+        l === "pt" ? "pt-BR" : l === "es" ? "es" : l === "ar" ? "ar" : l === "de" ? "de" : l === "ru" ? "ru" : "en";
       document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
     }
   };
