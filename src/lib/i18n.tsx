@@ -609,20 +609,50 @@ type Dict = typeof translations.pt;
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: Dict };
 const I18nContext = createContext<Ctx | null>(null);
 
+const supportedLangs: Lang[] = ["pt", "en", "es", "ar", "de", "ru", "fr", "it"];
+
+function detectBrowserLang(): Lang {
+  if (typeof navigator === "undefined") return "pt";
+  const raw = (navigator.language || (navigator as unknown as { browserLanguage?: string }).browserLanguage || "pt").toLowerCase();
+  const primary = raw.split("-")[0];
+  const map: Record<string, Lang> = {
+    pt: "pt",
+    en: "en",
+    es: "es",
+    ar: "ar",
+    de: "de",
+    ru: "ru",
+    fr: "fr",
+    it: "it",
+  };
+  return map[primary] || "pt";
+}
+
+function langToHtmlLang(l: Lang) {
+  return l === "pt" ? "pt-BR" : l;
+}
+
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("pt");
   useEffect(() => {
     const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
-    if (["pt", "en", "es", "ar", "de", "ru", "fr", "it"].includes(saved as string)) setLangState(saved as Lang);
+    if (saved && supportedLangs.includes(saved)) {
+      setLangState(saved);
+    } else {
+      const detected = detectBrowserLang();
+      setLangState(detected);
+      if (typeof window !== "undefined") localStorage.setItem("lang", detected);
+    }
   }, []);
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = langToHtmlLang(lang);
+      document.documentElement.dir = "ltr";
+    }
+  }, [lang]);
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("lang", l);
-    if (typeof document !== "undefined") {
-      document.documentElement.lang =
-        l === "pt" ? "pt-BR" : l === "es" ? "es" : l === "ar" ? "ar" : l === "de" ? "de" : l === "ru" ? "ru" : l === "fr" ? "fr" : l === "it" ? "it" : "en";
-      document.documentElement.dir = "ltr";
-    }
   };
   return (
     <I18nContext.Provider value={{ lang, setLang, t: translations[lang] as Dict }}>
