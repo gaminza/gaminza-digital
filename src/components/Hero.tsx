@@ -64,25 +64,56 @@ const marqueeItems = [
   "Next-Gen Web",
 ];
 
+const langMeta: Record<Lang, { label: string; flag: string; aria: string }> = {
+  pt: { label: "Português", flag: "🇧🇷", aria: "Português" },
+  en: { label: "English", flag: "🇺🇸", aria: "English" },
+};
+
 function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+  const [open, setOpen] = useState(false);
+  const current = langMeta[lang];
   return (
-    <div className="flex items-center gap-1 p-1 rounded-full glass border border-white/10 text-[10px] font-black uppercase tracking-widest">
+    <div className="relative">
       <button
         type="button"
-        onClick={() => setLang("pt")}
-        className={`px-2.5 py-1 rounded-full transition-all ${lang === "pt" ? "bg-[#4ade80] text-black" : "text-gray-400 hover:text-white"}`}
-        aria-label="Português"
+        onClick={() => setOpen((v) => !v)}
+        className="flex items-center gap-2.5 pl-3 pr-4 py-2 rounded-full glass border border-white/10 text-xs font-black uppercase tracking-wider text-white hover:bg-white/5 transition-colors"
+        aria-label={current.aria}
+        aria-expanded={open}
       >
-        PT
+        <span className="text-base leading-none" aria-hidden>
+          {current.flag}
+        </span>
+        <span>{current.label}</span>
+        <ChevronDown
+          className={`w-3.5 h-3.5 text-white/60 transition-transform ${open ? "rotate-180" : ""}`}
+        />
       </button>
-      <button
-        type="button"
-        onClick={() => setLang("en")}
-        className={`px-2.5 py-1 rounded-full transition-all ${lang === "en" ? "bg-[#4ade80] text-black" : "text-gray-400 hover:text-white"}`}
-        aria-label="English"
-      >
-        EN
-      </button>
+      {open && (
+        <div className="absolute top-full right-0 mt-2 min-w-[10rem] rounded-2xl glass border border-white/10 p-2 flex flex-col gap-1 z-50 shadow-2xl">
+          {(Object.keys(langMeta) as Lang[]).map((l) => (
+            <button
+              key={l}
+              type="button"
+              onClick={() => {
+                setLang(l);
+                setOpen(false);
+              }}
+              className={`flex items-center gap-3 w-full px-3 py-2 rounded-xl text-left text-xs font-black uppercase tracking-wider transition-colors ${
+                lang === l
+                  ? "bg-[#4ade80] text-black"
+                  : "text-white hover:bg-white/10"
+              }`}
+              aria-label={langMeta[l].aria}
+            >
+              <span className="text-base leading-none" aria-hidden>
+                {langMeta[l].flag}
+              </span>
+              <span>{langMeta[l].label}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
