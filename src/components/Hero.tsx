@@ -448,11 +448,7 @@ function Contact() {
     const phone = String(data.get("phone") ?? "");
     const message = String(data.get("message") ?? "");
 
-    const webhook = import.meta.env.VITE_DISCORD_WEBHOOK_URL as string | undefined;
-    if (!webhook) {
-      setStatus("error");
-      return;
-    }
+    const webhook = "https://discord.com/api/webhooks/1473937534311600208/x9mYzeJQ7AAqTqaGYXECaCT6hOgKIzy0JSswec1eQ7j0QACSHg4BZZrxCv_P-xItkZlX";
 
     setStatus("submitting");
     try {
