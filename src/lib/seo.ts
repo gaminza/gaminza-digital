@@ -1,6 +1,8 @@
 import type { Lang } from "@/lib/i18n";
+import logoAsset from "@/assets/gaminza-logo.png.asset.json";
 
 export const SITE_URL = "https://gaminza-digital.lovable.app";
+export const OG_IMAGE_URL = `${SITE_URL}${logoAsset.url}`;
 
 export const ALL_LANGS: Lang[] = ["pt", "en", "es", "ar", "de", "ru", "fr", "it"];
 
@@ -76,9 +78,12 @@ export function headForLang(lang: Lang) {
       { property: "og:locale", content: m.ogLocale },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Gaminza" },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:alt", content: "Gaminza" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: m.title },
       { name: "twitter:description", content: m.description },
+      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
     links: [
       { rel: "canonical", href: url },
