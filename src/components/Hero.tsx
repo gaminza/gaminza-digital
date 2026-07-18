@@ -588,7 +588,7 @@ function ContactPopup() {
 
   useEffect(() => {
     setMounted(true);
-    const timer = setTimeout(() => setOpen(true), 2500);
+    const timer = setTimeout(() => setOpen(true), 10000);
     return () => clearTimeout(timer);
   }, []);
 
