@@ -441,6 +441,8 @@ function Process() {
 function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [phone, setPhone] = useState("");
+  const [hasWhatsapp, setHasWhatsapp] = useState(false);
+  const [hasTelegram, setHasTelegram] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -448,7 +450,7 @@ function Contact() {
     const data = new FormData(form);
     const name = String(data.get("name") ?? "");
     const email = String(data.get("email") ?? "");
-    const telegram = String(data.get("telegram") ?? "");
+    const telegram = hasTelegram ? String(data.get("telegram") ?? "") : "";
     const message = String(data.get("message") ?? "");
 
     const webhook = "https://discord.com/api/webhooks/1473937534311600208/x9mYzeJQ7AAqTqaGYXECaCT6hOgKIzy0JSswec1eQ7j0QACSHg4BZZrxCv_P-xItkZlX";
@@ -466,8 +468,8 @@ function Contact() {
               fields: [
                 { name: "Nome", value: name || "—", inline: false },
                 { name: "E-mail", value: email || "—", inline: false },
-                { name: "Telefone", value: phone || "—", inline: false },
-                { name: "Telegram", value: telegram || "—", inline: false },
+                { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : "Não informado", inline: false },
+                { name: "Telegram", value: hasTelegram ? telegram || "—" : "Não informado", inline: false },
                 { name: "Mensagem", value: message || "—", inline: false },
               ],
               timestamp: new Date().toISOString(),
@@ -478,12 +480,18 @@ function Contact() {
       if (!res.ok) throw new Error("Falha no envio");
       setStatus("success");
       form.reset();
+      setPhone("");
+      setHasWhatsapp(false);
+      setHasTelegram(false);
       setTimeout(() => setStatus("idle"), 5000);
     } catch {
       setStatus("error");
       setTimeout(() => setStatus("idle"), 5000);
     }
   };
+
+  const toggleClass = (active: boolean, color: string) =>
+    `relative inline-flex h-7 w-12 items-center rounded-full transition-colors duration-300 ${active ? color : "bg-white/10"}`;
 
   return (
     <section id="contact" className="py-20 bg-[#050505] border-t border-white/5">
@@ -554,7 +562,7 @@ function Contact() {
           </div>
           <div className="glass p-6 md:p-10 rounded-3xl relative">
             <form
-              className="space-y-8 relative z-10"
+              className="space-y-6 relative z-10"
               onSubmit={handleSubmit}
             >
               <div className="space-y-2">
@@ -577,31 +585,88 @@ function Contact() {
                   className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
                 />
               </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telefone</label>
-                <PhoneInput
-                  defaultCountry="br"
-                  value={phone}
-                  onChange={(value) => setPhone(value)}
-                  inputClassName="phone-input-field"
-                  countrySelectorStyleProps={{
-                    buttonClassName: "phone-country-button",
-                    dropdownStyleProps: { className: "phone-country-dropdown" },
-                  }}
-                  className="phone-input-wrapper"
-                  name="phone"
-                  required
-                />
+
+              <div className="space-y-3">
+                <label className="text-xs font-bold uppercase text-gray-500 ml-1">
+                  Como prefere receber nosso contato?
+                </label>
+                <div className="flex flex-wrap gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setHasWhatsapp((v) => !v)}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-2xl border transition-all duration-300 ${
+                      hasWhatsapp
+                        ? "bg-[#25D366]/10 border-[#25D366]/40 text-white"
+                        : "bg-white/5 border-white/10 text-gray-400 hover:text-white"
+                    }`}
+                  >
+                    <span className={toggleClass(hasWhatsapp, "bg-[#25D366]")}>
+                      <span
+                        className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform duration-300 ${
+                          hasWhatsapp ? "translate-x-6" : "translate-x-1"
+                        }`}
+                      />
+                    </span>
+                    <span className="text-sm font-bold flex items-center gap-2">
+                      <FaWhatsapp className="w-4 h-4" /> WhatsApp
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setHasTelegram((v) => !v)}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-2xl border transition-all duration-300 ${
+                      hasTelegram
+                        ? "bg-[#2AABEE]/10 border-[#2AABEE]/40 text-white"
+                        : "bg-white/5 border-white/10 text-gray-400 hover:text-white"
+                    }`}
+                  >
+                    <span className={toggleClass(hasTelegram, "bg-[#2AABEE]")}>
+                      <span
+                        className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform duration-300 ${
+                          hasTelegram ? "translate-x-6" : "translate-x-1"
+                        }`}
+                      />
+                    </span>
+                    <span className="text-sm font-bold flex items-center gap-2">
+                      <FaTelegram className="w-4 h-4" /> Telegram
+                    </span>
+                  </button>
+                </div>
               </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telegram</label>
-                <input
-                  type="text"
-                  name="telegram"
-                  placeholder="@seuusuario"
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
-                />
-              </div>
+
+              {hasWhatsapp && (
+                <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
+                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telefone</label>
+                  <PhoneInput
+                    defaultCountry="br"
+                    value={phone}
+                    onChange={(value) => setPhone(value)}
+                    inputClassName="phone-input-field"
+                    countrySelectorStyleProps={{
+                      buttonClassName: "phone-country-button",
+                      dropdownStyleProps: { className: "phone-country-dropdown" },
+                    }}
+                    className="phone-input-wrapper"
+                    name="phone"
+                    required
+                  />
+                </div>
+              )}
+
+              {hasTelegram && (
+                <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
+                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telegram</label>
+                  <input
+                    type="text"
+                    name="telegram"
+                    required
+                    placeholder="@seuusuario"
+                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
+                  />
+                </div>
+              )}
+
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-gray-500 ml-1">Mensagem</label>
                 <textarea
