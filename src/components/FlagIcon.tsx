@@ -37,7 +37,19 @@ export function UsaFlag(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function FlagIcon({ country, className }: { country: "br" | "us"; className?: string }) {
+export function SpainFlag(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <rect width="32" height="24" rx="3" fill="#AA151B" />
+      <rect y="6" width="32" height="12" fill="#F1BF00" />
+      <rect x="6" y="10" width="5" height="6" rx="0.5" fill="#AA151B" />
+      <rect x="6" y="9.5" width="5" height="1" rx="0.3" fill="#AD1519" />
+    </svg>
+  );
+}
+
+export function FlagIcon({ country, className }: { country: "br" | "us" | "es"; className?: string }) {
   if (country === "br") return <BrazilFlag className={className} />;
+  if (country === "es") return <SpainFlag className={className} />;
   return <UsaFlag className={className} />;
 }
