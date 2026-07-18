@@ -11,7 +11,7 @@ import {
   Instagram,
   MessageCircle,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import logo from "@/assets/gaminza-logo.png.asset.json";
 import p1 from "@/assets/portfolio/1.webp.asset.json";
 import p2 from "@/assets/portfolio/2.webp.asset.json";
@@ -53,9 +53,16 @@ const marqueeItems = [
 
 function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 100);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
-    <header className="fixed top-0 left-0 w-full z-50">
-      <nav className="header-pill glass mt-6 md:mt-10">
+    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? "header-scrolled" : ""}`}>
+      <nav className={`header-pill glass transition-all duration-300 ${scrolled ? "mt-4" : "mt-6 md:mt-10"}`}>
         <a href="#home" className="flex items-center gap-3 group">
           <img
             src={logo.url}
@@ -96,8 +103,12 @@ function Nav() {
 
 function HeroSection() {
   return (
-    <section id="home" className="min-h-screen flex items-center pt-24 pb-12">
-      <div className="container mx-auto px-6">
+    <section id="home" className="min-h-screen flex items-center pt-24 pb-12 relative overflow-hidden">
+      <div className="glass-wave animate-wave">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-[#4ade80]/30 blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-[#a855f7]/30 blur-3xl" />
+      </div>
+      <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-8">
             <div className="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#4ade80]/20 bg-[#4ade80]/5">
