@@ -534,11 +534,11 @@ function Contact() {
             {
               color: 0x4ade80,
               fields: [
-                { name: c.name, value: name || "—", inline: false },
-                { name: c.email, value: email || "—", inline: false },
-                { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : c.notInformed, inline: false },
-                { name: c.telegram, value: hasTelegram ? telegram || "—" : c.notInformed, inline: false },
-                { name: c.message, value: message || "—", inline: false },
+                { name: "Nome", value: name || "—", inline: false },
+                { name: "E-mail", value: email || "—", inline: false },
+                { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : "Não informado", inline: false },
+                { name: "Telegram", value: hasTelegram ? telegram || "—" : "Não informado", inline: false },
+                { name: "Mensagem", value: message || "—", inline: false },
               ],
               timestamp: new Date().toISOString(),
             },
