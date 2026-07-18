@@ -87,6 +87,17 @@ const langNameInPortuguese: Record<Lang, string> = {
   it: "Italiano",
 };
 
+const langFlagEmoji: Record<Lang, string> = {
+  pt: "🇧🇷",
+  en: "🇺🇸",
+  es: "🇪🇸",
+  ar: "🇸🇦",
+  de: "🇩🇪",
+  ru: "🇷🇺",
+  fr: "🇫🇷",
+  it: "🇮🇹",
+};
+
 function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -550,7 +561,7 @@ function Contact() {
                 { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : "Não informado", inline: false },
                 { name: "Telegram", value: hasTelegram ? telegram || "—" : "Não informado", inline: false },
                 { name: "Mensagem", value: message || "—", inline: false },
-                { name: "Idioma", value: langNameInPortuguese[lang], inline: false },
+                { name: "Idioma", value: `${langFlagEmoji[lang]} ${langNameInPortuguese[lang]}`, inline: false },
               ],
               timestamp: new Date().toISOString(),
             },
