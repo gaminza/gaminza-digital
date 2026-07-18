@@ -2,8 +2,6 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 export type Lang = "pt" | "en";
 
-type Dict = typeof translations.pt;
-
 export const translations = {
   pt: {
     nav: { services: "Serviços", portfolio: "Portfólio", contact: "Contato", start: "Iniciar Projeto" },
@@ -155,8 +153,9 @@ export const translations = {
     },
     footer: { rights: "All rights reserved." },
   },
-} as const;
+};
 
+type Dict = typeof translations.pt;
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: Dict };
 const I18nContext = createContext<Ctx | null>(null);
 
@@ -172,7 +171,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     if (typeof document !== "undefined") document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
   };
   return (
-    <I18nContext.Provider value={{ lang, setLang, t: translations[lang] }}>
+    <I18nContext.Provider value={{ lang, setLang, t: translations[lang] as Dict }}>
       {children}
     </I18nContext.Provider>
   );
