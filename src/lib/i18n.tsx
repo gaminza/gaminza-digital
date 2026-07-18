@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Lang = "pt" | "en" | "es" | "ar" | "de" | "ru";
+export type Lang = "pt" | "en" | "es" | "ar" | "de" | "ru" | "fr";
 
 export const translations = {
   pt: {
