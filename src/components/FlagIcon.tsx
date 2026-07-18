@@ -1,0 +1,43 @@
+import type { SVGProps } from "react";
+
+export function BrazilFlag(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <rect width="32" height="24" rx="3" fill="#009C3B" />
+      <path d="M16 3L29 12L16 21L3 12L16 3Z" fill="#FFDF00" />
+      <circle cx="16" cy="12" r="6" fill="#002776" />
+      <path
+        d="M10.5 12C12.5 14.5 19.5 14.5 21.5 12C19.5 9.5 12.5 9.5 10.5 12Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+export function UsaFlag(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <rect width="32" height="24" rx="3" fill="#FFFFFF" />
+      {[0, 2, 4, 6, 8, 10, 12].map((i) => (
+        <rect key={i} y={i * 1.846} width="32" height="1.846" fill="#B22234" />
+      ))}
+      <rect width="13" height="12.923" rx="1" fill="#3C3B6E" />
+      {Array.from({ length: 9 }).map((_, row) =>
+        Array.from({ length: row % 2 === 0 ? 6 : 5 }).map((_, col) => (
+          <circle
+            key={`${row}-${col}`}
+            cx={1.2 + col * 2.1 + (row % 2 === 0 ? 0 : 1.05)}
+            cy={1.2 + row * 1.4}
+            r="0.55"
+            fill="#FFFFFF"
+          />
+        ))
+      )}
+    </svg>
+  );
+}
+
+export function FlagIcon({ country, className }: { country: "br" | "us"; className?: string }) {
+  if (country === "br") return <BrazilFlag className={className} />;
+  return <UsaFlag className={className} />;
+}
