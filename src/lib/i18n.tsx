@@ -621,7 +621,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     if (typeof document !== "undefined") {
       document.documentElement.lang =
         l === "pt" ? "pt-BR" : l === "es" ? "es" : l === "ar" ? "ar" : l === "de" ? "de" : l === "ru" ? "ru" : l === "fr" ? "fr" : l === "it" ? "it" : "en";
-      document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+      document.documentElement.dir = "ltr";
     }
   };
   return (
