@@ -201,6 +201,7 @@ function Nav() {
 }
 
 function HeroSection() {
+  const { t } = useI18n();
   return (
     <section id="home" className="min-h-screen flex items-center pt-24 pb-12 relative overflow-hidden">
       <div className="glass-wave animate-wave">
@@ -213,13 +214,13 @@ function HeroSection() {
             <div className="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#4ade80]/20 bg-[#4ade80]/5">
               <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
               <span className="text-[#4ade80] font-bold uppercase tracking-widest text-[10px]">
-                Development Studio
+                {t.hero.badge}
               </span>
             </div>
             <h1 className="hero-title mb-6">
-              <span className="text-reveal">Design que</span>
-              <span className="text-reveal">Transforma</span>
-              <span className="text-outline">Próximo Nível.</span>
+              <span className="text-reveal">{t.hero.title1}</span>
+              <span className="text-reveal">{t.hero.title2}</span>
+              <span className="text-outline">{t.hero.title3}</span>
             </h1>
             <div className="flex flex-wrap gap-4 mt-10">
               <a
@@ -227,7 +228,7 @@ function HeroSection() {
                 onClick={(e) => { e.preventDefault(); scrollToSection("contact"); }}
                 className="btn-premium active:scale-95"
               >
-                <span>Iniciar Projeto</span>
+                <span>{t.hero.cta}</span>
                 <ArrowRight className="w-5 h-5" />
               </a>
               <a
@@ -235,27 +236,26 @@ function HeroSection() {
                 onClick={(e) => { e.preventDefault(); scrollToSection("portfolio"); }}
                 className="px-8 py-4 glass rounded-2xl font-bold hover:bg-white/5 transition-all flex items-center gap-2 group active:scale-95"
               >
-                Ver Portfólio
+                {t.hero.portfolio}
                 <ExternalLink className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
               </a>
             </div>
           </div>
           <div className="lg:col-span-4 lg:pl-12 flex flex-col gap-10">
             <p className="text-gray-400 text-lg md:text-xl leading-relaxed border-l-2 border-[#4ade80]/30 pl-6 py-2">
-              Websites, Landing Pages e Sistemas que unem estética premium com engenharia
-              de alta performance para escalar seu negócio.
+              {t.hero.desc}
             </p>
             <div className="grid grid-cols-2 gap-6">
               <div className="glass p-4 rounded-2xl">
                 <span className="text-2xl font-black block text-[#4ade80]">+1.600</span>
                 <span className="text-[10px] uppercase font-bold tracking-widest text-gray-500">
-                  Projetos Realizados
+                  {t.hero.stat1}
                 </span>
               </div>
               <div className="glass p-4 rounded-2xl">
                 <span className="text-2xl font-black block text-[#6366f1]">99%</span>
                 <span className="text-[10px] uppercase font-bold tracking-widest text-gray-500">
-                  Satisfação
+                  {t.hero.stat2}
                 </span>
               </div>
             </div>
