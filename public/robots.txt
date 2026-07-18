@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gaminza-digital.vercel.app/sitemap.xml
+Sitemap: https://gaminza.com/sitemap.xml
