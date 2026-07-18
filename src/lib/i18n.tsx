@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Lang = "pt" | "en" | "es" | "ar" | "de" | "ru";
+export type Lang = "pt" | "en" | "es" | "ar" | "de" | "ru" | "fr";
 
 export const translations = {
   pt: {
@@ -453,6 +453,81 @@ export const translations = {
     },
     footer: { rights: "Все права защищены." },
   },
+  fr: {
+    nav: { services: "Services", portfolio: "Portfolio", contact: "Contact", start: "Démarrer un projet" },
+    hero: {
+      badge: "Development Studio",
+      title1: "Un design qui",
+      title2: "Transforme",
+      title3: "Votre niveau.",
+      cta: "Démarrer un projet",
+      portfolio: "Voir le portfolio",
+      desc: "Sites web, Landing Pages et Systèmes alliant esthétique premium et ingénierie haute performance pour faire évoluer votre entreprise.",
+      stat1: "Projets réalisés",
+      stat2: "Satisfaction",
+    },
+    services: {
+      kicker: "Notre expertise",
+      title1: "Services axés sur la",
+      title2: "Croissance",
+      desc: "Nous utilisons les technologies les plus modernes du marché pour garantir un site rapide, sécurisé et évolutif.",
+      landing: {
+        title: "Landing Pages",
+        desc: "Pages à fort taux de conversion optimisées pour transformer les visiteurs en clients fidèles. Design centré sur l'UX et copywriting persuasif.",
+        f: ["Haute conversion", "Mobile First"],
+      },
+      ecom: {
+        title: "E-commerces",
+        desc: "Boutiques en ligne robustes et évolutives. Gestion des stocks, intégration des paiements et expérience d'achat fluide.",
+        f: ["Paiements sécurisés", "Dashboard admin"],
+      },
+      platform: {
+        title: "Plateformes Web",
+        desc: "Systèmes web complexes et personnalisés. Portails, SaaS et tableaux de bord d'entreprise avec une architecture évolutive.",
+        f: ["APIs personnalisées", "Sécurité Enterprise"],
+      },
+      sites: {
+        title: "Sites Web",
+        desc: "Sites institutionnels modernes pour les entreprises en quête d'autorité digitale. Design responsive, rapide et entièrement personnalisé.",
+        f: ["Design exclusif", "SEO optimisé"],
+      },
+    },
+    portfolio: { kicker: "Portfolio", title1: "Des projets qui", title2: "Impactent" },
+    process: {
+      kicker: "Comment nous travaillons",
+      title1: "Le processus",
+      title2: "Gaminza",
+      steps: [
+        { title: "Stratégie & UX", desc: "Nous analysons votre marché et concevons le parcours idéal pour votre utilisateur." },
+        { title: "Design d'élite", desc: "Nous créons des interfaces exclusives axées sur l'esthétique premium et la conversion." },
+        { title: "Développement", desc: "Nous transformons le design en code performant, sécurisé et prêt à faire évoluer votre entreprise." },
+      ],
+    },
+    contact: {
+      badge: "Commencez maintenant",
+      title1: "Construisons quelque chose",
+      title2: "d'Épique?",
+      desc: "Nous sommes prêts à transformer votre vision en une plateforme digitale haute performance.",
+      name: "Nom",
+      email: "E-mail",
+      prefer: "Comment préférez-vous être contacté?",
+      phone: "Téléphone",
+      telegram: "Telegram",
+      telegramPlaceholder: "@votreutilisateur",
+      message: "Message",
+      messagePlaceholder: "Parlez-nous un peu de votre idée...",
+      send: "Envoyer le message",
+      sending: "Envoi en cours...",
+      retry: "Réessayer",
+      errorTitle: "Envoi impossible.",
+      errorDesc: "Réessayez ou contactez-nous par WhatsApp.",
+      successTitle: "Message envoyé!",
+      successDesc: "Nous vous répondrons bientôt. En attendant, n'hésitez pas à nous contacter directement sur WhatsApp.",
+      sendAnother: "Envoyer un autre message",
+      notInformed: "Non communiqué",
+    },
+    footer: { rights: "Tous droits réservés." },
+  },
 };
 
 type Dict = typeof translations.pt;
@@ -463,14 +538,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("pt");
   useEffect(() => {
     const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
-    if (["pt", "en", "es", "ar", "de", "ru"].includes(saved as string)) setLangState(saved as Lang);
+    if (["pt", "en", "es", "ar", "de", "ru", "fr"].includes(saved as string)) setLangState(saved as Lang);
   }, []);
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("lang", l);
     if (typeof document !== "undefined") {
       document.documentElement.lang =
-        l === "pt" ? "pt-BR" : l === "es" ? "es" : l === "ar" ? "ar" : l === "de" ? "de" : l === "ru" ? "ru" : "en";
+        l === "pt" ? "pt-BR" : l === "es" ? "es" : l === "ar" ? "ar" : l === "de" ? "de" : l === "ru" ? "ru" : l === "fr" ? "fr" : "en";
       document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
     }
   };
