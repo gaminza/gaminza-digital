@@ -14,6 +14,7 @@ import { FaWhatsapp, FaTelegram } from "react-icons/fa";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
 import { useState, useEffect, useCallback } from "react";
+import { useI18n, type Lang } from "@/lib/i18n";
 import logo from "@/assets/gaminza-logo.png.asset.json";
 import p1 from "@/assets/portfolio/1.webp.asset.json";
 import p2 from "@/assets/portfolio/2.webp.asset.json";
@@ -62,13 +63,36 @@ const marqueeItems = [
   "Next-Gen Web",
 ];
 
-const navLinks = [
-  { id: "services", label: "Serviços" },
-  { id: "portfolio", label: "Portfólio" },
-  { id: "contact", label: "Contato" },
-];
+function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+  return (
+    <div className="flex items-center gap-1 p-1 rounded-full glass border border-white/10 text-[10px] font-black uppercase tracking-widest">
+      <button
+        type="button"
+        onClick={() => setLang("pt")}
+        className={`px-2.5 py-1 rounded-full transition-all ${lang === "pt" ? "bg-[#4ade80] text-black" : "text-gray-400 hover:text-white"}`}
+        aria-label="Português"
+      >
+        PT
+      </button>
+      <button
+        type="button"
+        onClick={() => setLang("en")}
+        className={`px-2.5 py-1 rounded-full transition-all ${lang === "en" ? "bg-[#4ade80] text-black" : "text-gray-400 hover:text-white"}`}
+        aria-label="English"
+      >
+        EN
+      </button>
+    </div>
+  );
+}
 
 function Nav() {
+  const { t, lang, setLang } = useI18n();
+  const navLinks = [
+    { id: "services", label: t.nav.services },
+    { id: "portfolio", label: t.nav.portfolio },
+    { id: "contact", label: t.nav.contact },
+  ];
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -145,12 +169,13 @@ function Nav() {
           ))}
         </div>
         <div className="flex items-center gap-4">
+          <LangSwitcher lang={lang} setLang={setLang} />
           <a
             href="#contact"
             onClick={(e) => { e.preventDefault(); handleNavClick("contact"); }}
             className="hidden sm:block px-6 py-2 bg-white text-black text-xs font-black rounded-full uppercase transition-all hover:bg-[#4ade80] hover:scale-105 active:scale-95"
           >
-            Iniciar Projeto
+            {t.nav.start}
           </a>
           <button className="md:hidden text-white" onClick={() => setOpen(!open)}>
             <Menu />
@@ -169,6 +194,9 @@ function Nav() {
               {link.label}
             </a>
           ))}
+          <div className="flex justify-center pt-2">
+            <LangSwitcher lang={lang} setLang={setLang} />
+          </div>
         </div>
       )}
     </header>
@@ -176,6 +204,7 @@ function Nav() {
 }
 
 function HeroSection() {
+  const { t } = useI18n();
   return (
     <section id="home" className="min-h-screen flex items-center pt-24 pb-12 relative overflow-hidden">
       <div className="glass-wave animate-wave">
@@ -188,13 +217,13 @@ function HeroSection() {
             <div className="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#4ade80]/20 bg-[#4ade80]/5">
               <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
               <span className="text-[#4ade80] font-bold uppercase tracking-widest text-[10px]">
-                Development Studio
+                {t.hero.badge}
               </span>
             </div>
             <h1 className="hero-title mb-6">
-              <span className="text-reveal">Design que</span>
-              <span className="text-reveal">Transforma</span>
-              <span className="text-outline">Próximo Nível.</span>
+              <span className="text-reveal">{t.hero.title1}</span>
+              <span className="text-reveal">{t.hero.title2}</span>
+              <span className="text-outline">{t.hero.title3}</span>
             </h1>
             <div className="flex flex-wrap gap-4 mt-10">
               <a
@@ -202,7 +231,7 @@ function HeroSection() {
                 onClick={(e) => { e.preventDefault(); scrollToSection("contact"); }}
                 className="btn-premium active:scale-95"
               >
-                <span>Iniciar Projeto</span>
+                <span>{t.hero.cta}</span>
                 <ArrowRight className="w-5 h-5" />
               </a>
               <a
@@ -210,27 +239,26 @@ function HeroSection() {
                 onClick={(e) => { e.preventDefault(); scrollToSection("portfolio"); }}
                 className="px-8 py-4 glass rounded-2xl font-bold hover:bg-white/5 transition-all flex items-center gap-2 group active:scale-95"
               >
-                Ver Portfólio
+                {t.hero.portfolio}
                 <ExternalLink className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
               </a>
             </div>
           </div>
           <div className="lg:col-span-4 lg:pl-12 flex flex-col gap-10">
             <p className="text-gray-400 text-lg md:text-xl leading-relaxed border-l-2 border-[#4ade80]/30 pl-6 py-2">
-              Websites, Landing Pages e Sistemas que unem estética premium com engenharia
-              de alta performance para escalar seu negócio.
+              {t.hero.desc}
             </p>
             <div className="grid grid-cols-2 gap-6">
               <div className="glass p-4 rounded-2xl">
                 <span className="text-2xl font-black block text-[#4ade80]">+1.600</span>
                 <span className="text-[10px] uppercase font-bold tracking-widest text-gray-500">
-                  Projetos Realizados
+                  {t.hero.stat1}
                 </span>
               </div>
               <div className="glass p-4 rounded-2xl">
                 <span className="text-2xl font-black block text-[#6366f1]">99%</span>
                 <span className="text-[10px] uppercase font-bold tracking-widest text-gray-500">
-                  Satisfação
+                  {t.hero.stat2}
                 </span>
               </div>
             </div>
@@ -277,53 +305,54 @@ function ServiceCard({ icon, color, title, desc, features }: ServiceProps) {
 }
 
 function Services() {
+  const { t } = useI18n();
+  const s = t.services;
   return (
     <section id="services" className="py-20 md:py-32 relative">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
           <div className="max-w-2xl">
             <h2 className="text-[#4ade80] font-bold uppercase tracking-widest text-sm mb-4">
-              Nossa Expertise
+              {s.kicker}
             </h2>
             <h3 className="text-4xl md:text-6xl font-bold leading-tight">
-              Serviços focados em
+              {s.title1}
               <br />
-              <span className="text-gradient">Crescimento</span>
+              <span className="text-gradient">{s.title2}</span>
             </h3>
           </div>
           <p className="text-gray-500 md:w-1/3 mb-4">
-            Utilizamos as tecnologias mais modernas do mercado para garantir que seu site
-            seja rápido, seguro e escalável.
+            {s.desc}
           </p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           <ServiceCard
             icon={<Layout className="w-8 h-8" />}
             color="#4ade80"
-            title="Landing Pages"
-            desc="Páginas de alta conversão otimizadas para transformar visitantes em clientes fiéis. Design focado em UX e copywriting persuasivo."
-            features={["Alta Conversão", "Mobile First"]}
+            title={s.landing.title}
+            desc={s.landing.desc}
+            features={[...s.landing.f]}
           />
           <ServiceCard
             icon={<ShoppingCart className="w-8 h-8" />}
             color="#6366f1"
-            title="E-commerces"
-            desc="Lojas virtuais robustas e escaláveis. Gestão de inventário, integração de pagamentos e experiência de compra fluida."
-            features={["Pagamentos Seguros", "Dashboard Admin"]}
+            title={s.ecom.title}
+            desc={s.ecom.desc}
+            features={[...s.ecom.f]}
           />
           <ServiceCard
             icon={<Layers className="w-8 h-8" />}
             color="#a855f7"
-            title="Web Plataformas"
-            desc="Sistemas web complexos e personalizados. Portais, SaaS e dashboards corporativos com arquitetura escalável."
-            features={["APIs Customizadas", "Segurança Enterprise"]}
+            title={s.platform.title}
+            desc={s.platform.desc}
+            features={[...s.platform.f]}
           />
           <ServiceCard
             icon={<Monitor className="w-8 h-8" />}
             color="#3b82f6"
-            title="Sites"
-            desc="Sites institucionais modernos para empresas que buscam autoridade digital. Design responsivo, veloz e totalmente personalizado."
-            features={["Design Exclusivo", "SEO Otimizado"]}
+            title={s.sites.title}
+            desc={s.sites.desc}
+            features={[...s.sites.f]}
           />
         </div>
       </div>
@@ -350,17 +379,18 @@ function Marquee() {
 }
 
 function Portfolio() {
+  const { t } = useI18n();
   return (
     <section id="portfolio" className="py-20 md:py-32 bg-[#080808]">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div>
             <h2 className="text-[#4ade80] font-bold uppercase tracking-widest text-sm mb-4">
-              Portfólio
+              {t.portfolio.kicker}
             </h2>
             <h3 className="text-4xl md:text-6xl font-bold">
-              Projetos que <br />
-              <span className="text-gradient">Impactam</span>
+              {t.portfolio.title1} <br />
+              <span className="text-gradient">{t.portfolio.title2}</span>
             </h3>
           </div>
         </div>
@@ -394,29 +424,17 @@ function Portfolio() {
 }
 
 function Process() {
-  const steps = [
-    {
-      title: "Estratégia & UX",
-      desc: "Analisamos seu mercado e desenhamos a jornada ideal para o seu usuário.",
-    },
-    {
-      title: "Design de Elite",
-      desc: "Criamos interfaces exclusivas com foco em estética premium e conversão.",
-    },
-    {
-      title: "Desenvolvimento",
-      desc: "Transformamos o design em código performático, seguro e pronto para escalar seu negócio.",
-    },
-  ];
+  const { t } = useI18n();
+  const steps = t.process.steps;
   return (
     <section id="process" className="py-20 md:py-32">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center mb-16 md:mb-24">
           <h2 className="text-[#4ade80] font-bold uppercase tracking-widest text-sm mb-4">
-            Como Trabalhamos
+            {t.process.kicker}
           </h2>
           <h3 className="text-4xl md:text-5xl font-bold">
-            O Processo <span className="text-gradient">Gaminza</span>
+            {t.process.title1} <span className="text-gradient">{t.process.title2}</span>
           </h3>
         </div>
         <div className="grid md:grid-cols-3 gap-12 relative">
@@ -439,6 +457,8 @@ function Process() {
 
 
 function Contact() {
+  const { t } = useI18n();
+  const c = t.contact;
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [phone, setPhone] = useState("");
   const [hasWhatsapp, setHasWhatsapp] = useState(false);
@@ -466,11 +486,11 @@ function Contact() {
             {
               color: 0x4ade80,
               fields: [
-                { name: "Nome", value: name || "—", inline: false },
-                { name: "E-mail", value: email || "—", inline: false },
-                { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : "Não informado", inline: false },
-                { name: "Telegram", value: hasTelegram ? telegram || "—" : "Não informado", inline: false },
-                { name: "Mensagem", value: message || "—", inline: false },
+                { name: c.name, value: name || "—", inline: false },
+                { name: c.email, value: email || "—", inline: false },
+                { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : c.notInformed, inline: false },
+                { name: c.telegram, value: hasTelegram ? telegram || "—" : c.notInformed, inline: false },
+                { name: c.message, value: message || "—", inline: false },
               ],
               timestamp: new Date().toISOString(),
             },
@@ -497,15 +517,14 @@ function Contact() {
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div>
             <span className="inline-block px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-bold uppercase tracking-[0.2em] mb-6">
-              Inicie Agora
+              {c.badge}
             </span>
             <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1]">
-              Vamos construir algo <br />
-              <span className="text-gradient">Épico?</span>
+              {c.title1} <br />
+              <span className="text-gradient">{c.title2}</span>
             </h2>
             <p className="text-gray-500 text-base mb-10 max-w-md">
-              Estamos prontos para transformar sua visão em uma plataforma digital de alta
-              performance.
+              {c.desc}
             </p>
             <div className="space-y-5">
               <a
@@ -565,10 +584,10 @@ function Contact() {
                   <Check className="w-10 h-10 text-black" />
                 </div>
                 <h3 className="text-3xl md:text-4xl font-black mb-4 text-black">
-                  Mensagem enviada!
+                  {c.successTitle}
                 </h3>
                 <p className="text-black/70 max-w-sm mx-auto mb-10">
-                  Entraremos em contato em breve. Enquanto isso, sinta-se à vontade para falar direto pelo WhatsApp.
+                  {c.successDesc}
                 </p>
                 <div className="flex justify-center">
                   <button
@@ -581,7 +600,7 @@ function Contact() {
                     }}
                     className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-black text-white font-black uppercase tracking-widest text-xs rounded-2xl hover:bg-black/80 transition-all active:scale-95"
                   >
-                    Enviar outra mensagem
+                    {c.sendAnother}
                   </button>
                 </div>
               </div>
@@ -591,29 +610,29 @@ function Contact() {
                 onSubmit={handleSubmit}
               >
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">Nome</label>
+                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">{c.name}</label>
                   <input
                     type="text"
                     name="name"
                     required
-                    placeholder="Nome"
+                    placeholder={c.name}
                     className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">E-mail</label>
+                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">{c.email}</label>
                   <input
                     type="email"
                     name="email"
                     required
-                    placeholder="E-mail"
+                    placeholder={c.email}
                     className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
                   />
                 </div>
 
                 <div className="space-y-3">
                   <label className="text-xs font-bold uppercase text-gray-500 ml-1">
-                    Como prefere receber nosso contato?
+                    {c.prefer}
                   </label>
                   <div className="flex flex-wrap gap-4">
                     <button
@@ -662,7 +681,7 @@ function Contact() {
 
                 {hasWhatsapp && (
                   <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
-                    <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telefone</label>
+                    <label className="text-xs font-bold uppercase text-gray-500 ml-1">{c.phone}</label>
                     <PhoneInput
                       defaultCountry="br"
                       value={phone}
@@ -681,24 +700,24 @@ function Contact() {
 
                 {hasTelegram && (
                   <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
-                    <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telegram</label>
+                    <label className="text-xs font-bold uppercase text-gray-500 ml-1">{c.telegram}</label>
                     <input
                       type="text"
                       name="telegram"
                       required
-                      placeholder="@seuusuario"
+                      placeholder={c.telegramPlaceholder}
                       className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
                     />
                   </div>
                 )}
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">Mensagem</label>
+                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">{c.message}</label>
                   <textarea
                     name="message"
                     required
                     rows={4}
-                    placeholder="Conte um pouco sobre sua ideia..."
+                    placeholder={c.messagePlaceholder}
                     className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
                   />
                 </div>
@@ -714,16 +733,16 @@ function Contact() {
                   {status === "submitting" ? (
                     <>
                       <span className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                      <span>Enviando...</span>
+                      <span>{c.sending}</span>
                     </>
                   ) : status === "error" ? (
                     <>
-                      <span>Tentar novamente</span>
+                      <span>{c.retry}</span>
                       <Send className="w-5 h-5" />
                     </>
                   ) : (
                     <>
-                      <span>Enviar Mensagem</span>
+                      <span>{c.send}</span>
                       <Send className="w-5 h-5" />
                     </>
                   )}
@@ -739,10 +758,8 @@ function Contact() {
                       <span className="font-black">!</span>
                     </div>
                     <div>
-                      <p className="font-bold text-sm">Não foi possível enviar.</p>
-                      <p className="text-xs text-red-400/80">
-                        Tente novamente ou fale pelo WhatsApp.
-                      </p>
+                      <p className="font-bold text-sm">{c.errorTitle}</p>
+                      <p className="text-xs text-red-400/80">{c.errorDesc}</p>
                     </div>
                   </div>
                 </div>
@@ -756,6 +773,7 @@ function Contact() {
 }
 
 function Footer() {
+  const { t } = useI18n();
   return (
     <footer className="py-20 border-t border-white/5">
       <div className="container mx-auto px-6">
@@ -797,7 +815,7 @@ function Footer() {
             </a>
           </div>
           <p className="text-gray-600 text-[10px] uppercase font-bold tracking-[0.2em]">
-            © {new Date().getFullYear()} Gaminza — Todos os direitos reservados.
+            © {new Date().getFullYear()} Gaminza — {t.footer.rights}
           </p>
         </div>
       </div>
