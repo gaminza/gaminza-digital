@@ -577,12 +577,18 @@ function Contact() {
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telefone</label>
-                <input
-                  type="tel"
+                <PhoneInput
+                  defaultCountry="br"
+                  value={phone}
+                  onChange={(value) => setPhone(value)}
+                  inputClassName="phone-input-field"
+                  countrySelectorStyleProps={{
+                    buttonClassName: "phone-country-button",
+                    dropdownStyleProps: { className: "phone-country-dropdown" },
+                  }}
+                  className="phone-input-wrapper"
                   name="phone"
                   required
-                  placeholder="Telefone"
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
                 />
               </div>
               <div className="space-y-2">
