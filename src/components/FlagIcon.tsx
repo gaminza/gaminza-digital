@@ -48,8 +48,28 @@ export function SpainFlag(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function FlagIcon({ country, className }: { country: "br" | "us" | "es"; className?: string }) {
+export function SaudiFlag(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <rect width="32" height="24" rx="3" fill="#006C35" />
+      <text
+        x="16"
+        y="13"
+        textAnchor="middle"
+        fontSize="5"
+        fill="#FFFFFF"
+        fontFamily="serif"
+      >
+        ﷲ
+      </text>
+      <rect x="6" y="16" width="20" height="1" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+export function FlagIcon({ country, className }: { country: "br" | "us" | "es" | "sa"; className?: string }) {
   if (country === "br") return <BrazilFlag className={className} />;
   if (country === "es") return <SpainFlag className={className} />;
+  if (country === "sa") return <SaudiFlag className={className} />;
   return <UsaFlag className={className} />;
 }
