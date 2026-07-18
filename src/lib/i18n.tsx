@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Lang = "pt" | "en" | "es";
+export type Lang = "pt" | "en" | "es" | "ar";
 
 export const translations = {
   pt: {
@@ -228,6 +228,81 @@ export const translations = {
     },
     footer: { rights: "Todos los derechos reservados." },
   },
+  ar: {
+    nav: { services: "الخدمات", portfolio: "المعرض", contact: "اتصل بنا", start: "ابدأ المشروع" },
+    hero: {
+      badge: "استوديو التطوير",
+      title1: "تصميم",
+      title2: "يُحوّل",
+      title3: "إلى مستوى آخر.",
+      cta: "ابدأ المشروع",
+      portfolio: "عرض الأعمال",
+      desc: "مواقع ويب وصفحات هبوط وأنظمة تجمع بين جماليات مميزة وهندسة عالية الأداء لتوسيع نطاق عملك.",
+      stat1: "مشاريع منجزة",
+      stat2: "رضا العملاء",
+    },
+    services: {
+      kicker: "خبرتنا",
+      title1: "خدمات تركّز على",
+      title2: "النمو",
+      desc: "نستخدم أحدث التقنيات في السوق لضمان أن يكون موقعك سريعًا وآمنًا وقابلًا للتوسع.",
+      landing: {
+        title: "صفحات هبوط",
+        desc: "صفحات عالية التحويل مُحسّنة لتحويل الزوار إلى عملاء مخلصين. تصميم يركّز على تجربة المستخدم ونصوص إقناعية.",
+        f: ["تحويل عالٍ", "الجوال أولًا"],
+      },
+      ecom: {
+        title: "التجارة الإلكترونية",
+        desc: "متاجر إلكترونية قوية وقابلة للتوسع. إدارة المخزون وتكامل الدفع وتجربة تسوق سلسة.",
+        f: ["مدفوعات آمنة", "لوحة تحكم"],
+      },
+      platform: {
+        title: "منصات ويب",
+        desc: "أنظمة ويب معقدة ومخصصة. بوابات و SaaS ولوحات معلومات مؤسسية بهندسة قابلة للتوسع.",
+        f: ["واجهات API مخصصة", "أمان مؤسسي"],
+      },
+      sites: {
+        title: "مواقع الويب",
+        desc: "مواقع مؤسسية حديثة للشركات التي تسعى إلى الحضور الرقمي. تصميم متجاوب وسريع ومخصص بالكامل.",
+        f: ["تصميم حصري", "محسّن لمحركات البحث"],
+      },
+    },
+    portfolio: { kicker: "المعرض", title1: "مشاريع", title2: "مؤثّرة" },
+    process: {
+      kicker: "كيف نعمل",
+      title1: "عملية",
+      title2: "Gaminza",
+      steps: [
+        { title: "الاستراتيجية وتجربة المستخدم", desc: "نحلل السوق ونصمم الرحلة المثالية للمستخدم." },
+        { title: "تصميم نخبوي", desc: "نصنع واجهات حصرية بتركيز على الجمال والفاعلية في التحويل." },
+        { title: "التطوير", desc: "نحوّل التصميم إلى كود عالي الأداء وآمن وجاهز لتوسيع عملك." },
+      ],
+    },
+    contact: {
+      badge: "ابدأ الآن",
+      title1: "هل نبني شيئًا",
+      title2: "ملحميًا؟",
+      desc: "نحن جاهزون لتحويل رؤيتك إلى منصة رقمية عالية الأداء.",
+      name: "الاسم",
+      email: "البريد الإلكتروني",
+      prefer: "كيف تفضل أن نتواصل معك؟",
+      phone: "الهاتف",
+      telegram: "تيليجرام",
+      telegramPlaceholder: "@اسم_المستخدم",
+      message: "الرسالة",
+      messagePlaceholder: "أخبرنا قليلًا عن فكرتك...",
+      send: "إرسال الرسالة",
+      sending: "جارٍ الإرسال...",
+      retry: "حاول مرة أخرى",
+      errorTitle: "تعذّر الإرسال.",
+      errorDesc: "حاول مرة أخرى أو تواصل عبر واتساب.",
+      successTitle: "تم إرسال الرسالة!",
+      successDesc: "سنتواصل معك قريبًا. في هذه الأثناء، يمكنك التواصل مباشرة عبر واتساب.",
+      sendAnother: "إرسال رسالة أخرى",
+      notInformed: "غير محدد",
+    },
+    footer: { rights: "جميع الحقوق محفوظة." },
+  },
 };
 
 type Dict = typeof translations.pt;
@@ -238,13 +313,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("pt");
   useEffect(() => {
     const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
-    if (saved === "pt" || saved === "en" || saved === "es") setLangState(saved);
+    if (saved === "pt" || saved === "en" || saved === "es" || saved === "ar") setLangState(saved);
   }, []);
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("lang", l);
-    if (typeof document !== "undefined")
-      document.documentElement.lang = l === "pt" ? "pt-BR" : l === "es" ? "es" : "en";
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = l === "pt" ? "pt-BR" : l === "es" ? "es" : l === "ar" ? "ar" : "en";
+      document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    }
   };
   return (
     <I18nContext.Provider value={{ lang, setLang, t: translations[lang] as Dict }}>
