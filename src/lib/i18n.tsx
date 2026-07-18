@@ -77,6 +77,7 @@ export const translations = {
       notInformed: "Não informado",
     },
     footer: { rights: "Todos os direitos reservados." },
+    popup: { title: "Vamos construir algo épico?", subtitle: "Preencha o formulário abaixo e entraremos em contato.", close: "Fechar" },
   },
   en: {
     nav: { services: "Services", portfolio: "Portfolio", contact: "Contact", start: "Start Project" },
@@ -152,6 +153,7 @@ export const translations = {
       notInformed: "Not provided",
     },
     footer: { rights: "All rights reserved." },
+    popup: { title: "Let's build something epic?", subtitle: "Fill out the form below and we'll get in touch.", close: "Close" },
   },
   es: {
     nav: { services: "Servicios", portfolio: "Portafolio", contact: "Contacto", start: "Iniciar Proyecto" },
@@ -227,6 +229,7 @@ export const translations = {
       notInformed: "No informado",
     },
     footer: { rights: "Todos los derechos reservados." },
+    popup: { title: "¿Construimos algo épico?", subtitle: "Completa el formulario y nos pondremos en contacto.", close: "Cerrar" },
   },
   ar: {
     nav: { services: "الخدمات", portfolio: "المعرض", contact: "اتصل بنا", start: "ابدأ المشروع" },
@@ -302,6 +305,7 @@ export const translations = {
       notInformed: "غير محدد",
     },
     footer: { rights: "جميع الحقوق محفوظة." },
+    popup: { title: "هل نبني شيئًا ملحميًا؟", subtitle: "املأ النموذج أدناه وسنتواصل معك.", close: "إغلاق" },
   },
   de: {
     nav: { services: "Leistungen", portfolio: "Portfolio", contact: "Kontakt", start: "Projekt starten" },
@@ -377,6 +381,7 @@ export const translations = {
       notInformed: "Nicht angegeben",
     },
     footer: { rights: "Alle Rechte vorbehalten." },
+    popup: { title: "Bauen wir etwas Episches?", subtitle: "Fülle das Formular aus und wir melden uns bei dir.", close: "Schließen" },
   },
   ru: {
     nav: { services: "Услуги", portfolio: "Портфолио", contact: "Контакты", start: "Начать проект" },
@@ -452,6 +457,7 @@ export const translations = {
       notInformed: "Не указано",
     },
     footer: { rights: "Все права защищены." },
+    popup: { title: "Создадим что-то эпичное?", subtitle: "Заполните форму ниже, и мы свяжемся с вами.", close: "Закрыть" },
   },
   fr: {
     nav: { services: "Services", portfolio: "Portfolio", contact: "Contact", start: "Démarrer un projet" },
@@ -527,6 +533,7 @@ export const translations = {
       notInformed: "Non communiqué",
     },
     footer: { rights: "Tous droits réservés." },
+    popup: { title: "Construisons quelque chose d'épique?", subtitle: "Remplissez le formulaire ci-dessous et nous vous contacterons.", close: "Fermer" },
   },
   it: {
     nav: { services: "Servizi", portfolio: "Portfolio", contact: "Contatti", start: "Avvia progetto" },
@@ -602,6 +609,7 @@ export const translations = {
       notInformed: "Non specificato",
     },
     footer: { rights: "Tutti i diritti riservati." },
+    popup: { title: "Costruiamo qualcosa di epico?", subtitle: "Compila il modulo qui sotto e ti contatteremo.", close: "Chiudi" },
   },
 };
 
