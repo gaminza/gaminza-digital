@@ -560,26 +560,17 @@ function Contact() {
           </div>
           <div className="glass p-6 md:p-10 rounded-3xl relative min-h-[560px] flex flex-col justify-center">
             {status === "success" ? (
-              <div className="text-center animate-in fade-in zoom-in-95 duration-500">
-                <div className="w-20 h-20 mx-auto mb-8 rounded-full bg-[#4ade80]/10 border border-[#4ade80]/30 flex items-center justify-center">
-                  <Check className="w-10 h-10 text-[#4ade80]" />
+              <div className="text-center animate-in fade-in zoom-in-95 duration-500 bg-[#4ade80] rounded-3xl p-8 md:p-12 min-h-[480px] flex flex-col justify-center">
+                <div className="w-20 h-20 mx-auto mb-8 rounded-full bg-black/10 flex items-center justify-center">
+                  <Check className="w-10 h-10 text-black" />
                 </div>
-                <h3 className="text-3xl md:text-4xl font-black mb-4">
+                <h3 className="text-3xl md:text-4xl font-black mb-4 text-black">
                   Mensagem enviada!
                 </h3>
-                <p className="text-gray-500 max-w-sm mx-auto mb-10">
+                <p className="text-black/70 max-w-sm mx-auto mb-10">
                   Entraremos em contato em breve. Enquanto isso, sinta-se à vontade para falar direto pelo WhatsApp.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a
-                    href="https://wa.me/5538991387495"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#25D366] text-black font-black uppercase tracking-widest text-xs rounded-2xl hover:bg-[#25D366]/90 transition-all active:scale-95"
-                  >
-                    <FaWhatsapp className="w-4 h-4" />
-                    Falar no WhatsApp
-                  </a>
+                <div className="flex justify-center">
                   <button
                     type="button"
                     onClick={() => {
@@ -588,7 +579,7 @@ function Contact() {
                       setHasWhatsapp(false);
                       setHasTelegram(false);
                     }}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/10 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-white/5 transition-all active:scale-95"
+                    className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-black text-white font-black uppercase tracking-widest text-xs rounded-2xl hover:bg-black/80 transition-all active:scale-95"
                   >
                     Enviar outra mensagem
                   </button>
