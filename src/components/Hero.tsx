@@ -195,13 +195,18 @@ function HeroSection() {
               <span className="text-outline">Próximo Nível.</span>
             </h1>
             <div className="flex flex-wrap gap-4 mt-10">
-              <a href="#contact" className="btn-premium">
+              <a
+                href="#contact"
+                onClick={(e) => { e.preventDefault(); scrollToSection("contact"); }}
+                className="btn-premium active:scale-95"
+              >
                 <span>Iniciar Projeto</span>
                 <ArrowRight className="w-5 h-5" />
               </a>
               <a
                 href="#portfolio"
-                className="px-8 py-4 glass rounded-2xl font-bold hover:bg-white/5 transition-all flex items-center gap-2 group"
+                onClick={(e) => { e.preventDefault(); scrollToSection("portfolio"); }}
+                className="px-8 py-4 glass rounded-2xl font-bold hover:bg-white/5 transition-all flex items-center gap-2 group active:scale-95"
               >
                 Ver Portfólio
                 <ExternalLink className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
