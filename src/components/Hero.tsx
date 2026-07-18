@@ -302,53 +302,54 @@ function ServiceCard({ icon, color, title, desc, features }: ServiceProps) {
 }
 
 function Services() {
+  const { t } = useI18n();
+  const s = t.services;
   return (
     <section id="services" className="py-20 md:py-32 relative">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
           <div className="max-w-2xl">
             <h2 className="text-[#4ade80] font-bold uppercase tracking-widest text-sm mb-4">
-              Nossa Expertise
+              {s.kicker}
             </h2>
             <h3 className="text-4xl md:text-6xl font-bold leading-tight">
-              Serviços focados em
+              {s.title1}
               <br />
-              <span className="text-gradient">Crescimento</span>
+              <span className="text-gradient">{s.title2}</span>
             </h3>
           </div>
           <p className="text-gray-500 md:w-1/3 mb-4">
-            Utilizamos as tecnologias mais modernas do mercado para garantir que seu site
-            seja rápido, seguro e escalável.
+            {s.desc}
           </p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           <ServiceCard
             icon={<Layout className="w-8 h-8" />}
             color="#4ade80"
-            title="Landing Pages"
-            desc="Páginas de alta conversão otimizadas para transformar visitantes em clientes fiéis. Design focado em UX e copywriting persuasivo."
-            features={["Alta Conversão", "Mobile First"]}
+            title={s.landing.title}
+            desc={s.landing.desc}
+            features={[...s.landing.f]}
           />
           <ServiceCard
             icon={<ShoppingCart className="w-8 h-8" />}
             color="#6366f1"
-            title="E-commerces"
-            desc="Lojas virtuais robustas e escaláveis. Gestão de inventário, integração de pagamentos e experiência de compra fluida."
-            features={["Pagamentos Seguros", "Dashboard Admin"]}
+            title={s.ecom.title}
+            desc={s.ecom.desc}
+            features={[...s.ecom.f]}
           />
           <ServiceCard
             icon={<Layers className="w-8 h-8" />}
             color="#a855f7"
-            title="Web Plataformas"
-            desc="Sistemas web complexos e personalizados. Portais, SaaS e dashboards corporativos com arquitetura escalável."
-            features={["APIs Customizadas", "Segurança Enterprise"]}
+            title={s.platform.title}
+            desc={s.platform.desc}
+            features={[...s.platform.f]}
           />
           <ServiceCard
             icon={<Monitor className="w-8 h-8" />}
             color="#3b82f6"
-            title="Sites"
-            desc="Sites institucionais modernos para empresas que buscam autoridade digital. Design responsivo, veloz e totalmente personalizado."
-            features={["Design Exclusivo", "SEO Otimizado"]}
+            title={s.sites.title}
+            desc={s.sites.desc}
+            features={[...s.sites.f]}
           />
         </div>
       </div>
