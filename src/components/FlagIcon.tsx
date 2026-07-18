@@ -78,10 +78,21 @@ export function GermanyFlag(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function FlagIcon({ country, className }: { country: "br" | "us" | "es" | "sa" | "de"; className?: string }) {
+export function RussiaFlag(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <rect width="32" height="8" rx="3" fill="#FFFFFF" />
+      <rect y="8" width="32" height="8" fill="#0039A6" />
+      <rect y="16" width="32" height="8" rx="3" fill="#D52B1E" />
+    </svg>
+  );
+}
+
+export function FlagIcon({ country, className }: { country: "br" | "us" | "es" | "sa" | "de" | "ru"; className?: string }) {
   if (country === "br") return <BrazilFlag className={className} />;
   if (country === "es") return <SpainFlag className={className} />;
   if (country === "sa") return <SaudiFlag className={className} />;
   if (country === "de") return <GermanyFlag className={className} />;
+  if (country === "ru") return <RussiaFlag className={className} />;
   return <UsaFlag className={className} />;
 }
