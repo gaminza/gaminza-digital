@@ -321,7 +321,6 @@ body {
   animation: marquee 30s linear infinite;
   width: max-content;
 }
-.animate-marquee:hover { animation-play-state: paused; }
 
 .featured-badge {
   position: absolute;
