@@ -459,7 +459,6 @@ function Contact() {
           username: "Gaminza • Contato",
           embeds: [
             {
-              title: "Nova mensagem do site",
               color: 0x4ade80,
               fields: [
                 { name: "Nome", value: name || "—", inline: false },
