@@ -467,6 +467,7 @@ function Contact() {
                 { name: "Nome", value: name || "—", inline: false },
                 { name: "E-mail", value: email || "—", inline: false },
                 { name: "Telefone", value: phone || "—", inline: false },
+                { name: "Telegram", value: telegram || "—", inline: false },
                 { name: "Mensagem", value: message || "—", inline: false },
               ],
               timestamp: new Date().toISOString(),
