@@ -10,7 +10,7 @@ import {
   Menu,
   Instagram,
 } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp, FaTelegram } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import logo from "@/assets/gaminza-logo.png.asset.json";
 import p1 from "@/assets/portfolio/1.webp.asset.json";
@@ -434,10 +434,10 @@ function Contact() {
                 href="https://t.me/gaminzadigital"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center p-4 glass rounded-3xl hover:border-blue-500/50 hover:bg-white/5 transition-all group hover:-translate-y-2 duration-300"
+                className="flex items-center p-4 glass rounded-3xl hover:border-[#0088cc]/50 hover:bg-white/5 transition-all group hover:-translate-y-2 duration-300"
               >
-                <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-blue-400 shrink-0 mr-5 group-hover:bg-blue-400/20 transition-all">
-                  <Send className="w-6 h-6" />
+                <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-[#0088cc] shrink-0 mr-5 group-hover:bg-[#0088cc]/20 transition-all">
+                  <FaTelegram className="w-6 h-6" />
                 </div>
                 <div>
                   <p className="text-gray-500 text-xs font-bold uppercase tracking-widest leading-none mb-1">
@@ -543,9 +543,9 @@ function Footer() {
               href="https://t.me/gaminzadigital"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 hover:text-white transition-colors"
+              className="flex items-center gap-2 hover:text-[#0088cc] transition-colors"
             >
-              <Send className="w-4 h-4" /> Telegram
+              <FaTelegram className="w-4 h-4" /> Telegram
             </a>
           </div>
           <p className="text-gray-600 text-[10px] uppercase font-bold tracking-[0.2em]">
