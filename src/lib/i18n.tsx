@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Lang = "pt" | "en" | "es" | "ar" | "de" | "ru" | "fr";
+export type Lang = "pt" | "en" | "es" | "ar" | "de" | "ru" | "fr" | "it";
 
 export const translations = {
   pt: {
@@ -528,6 +528,81 @@ export const translations = {
     },
     footer: { rights: "Tous droits réservés." },
   },
+  it: {
+    nav: { services: "Servizi", portfolio: "Portfolio", contact: "Contatti", start: "Avvia progetto" },
+    hero: {
+      badge: "Development Studio",
+      title1: "Design che",
+      title2: "Trasforma",
+      title3: "Livello successivo.",
+      cta: "Avvia progetto",
+      portfolio: "Vedi portfolio",
+      desc: "Siti web, Landing Page e Sistemi che uniscono estetica premium e ingegneria ad alte prestazioni per far crescere il tuo business.",
+      stat1: "Progetti realizzati",
+      stat2: "Soddisfazione",
+    },
+    services: {
+      kicker: "La nostra esperienza",
+      title1: "Servizi focalizzati sulla",
+      title2: "Crescita",
+      desc: "Utilizziamo le tecnologie più moderne sul mercato per garantire che il tuo sito sia veloce, sicuro e scalabile.",
+      landing: {
+        title: "Landing Page",
+        desc: "Pagine ad alta conversione ottimizzate per trasformare i visitatori in clienti fedeli. Design focalizzato sull'UX e copywriting persuasivo.",
+        f: ["Alta conversione", "Mobile First"],
+      },
+      ecom: {
+        title: "E-commerce",
+        desc: "Negozi online robusti e scalabili. Gestione dell'inventario, integrazione dei pagamenti e esperienza d'acquisto fluida.",
+        f: ["Pagamenti sicuri", "Dashboard admin"],
+      },
+      platform: {
+        title: "Piattaforme Web",
+        desc: "Sistemi web complessi e personalizzati. Portali, SaaS e dashboard aziendali con architettura scalabile.",
+        f: ["API personalizzate", "Sicurezza Enterprise"],
+      },
+      sites: {
+        title: "Siti Web",
+        desc: "Siti istituzionali moderni per aziende che cercano autorevolezza digitale. Design responsive, veloce e totalmente personalizzato.",
+        f: ["Design esclusivo", "SEO ottimizzato"],
+      },
+    },
+    portfolio: { kicker: "Portfolio", title1: "Progetti che", title2: "Impattano" },
+    process: {
+      kicker: "Come lavoriamo",
+      title1: "Il processo",
+      title2: "Gaminza",
+      steps: [
+        { title: "Strategia & UX", desc: "Analizziamo il tuo mercato e progettiamo il percorso ideale per il tuo utente." },
+        { title: "Design d'élite", desc: "Creiamo interfacce esclusive con focus su estetica premium e conversione." },
+        { title: "Sviluppo", desc: "Trasformiamo il design in codice performante, sicuro e pronto per far crescere il tuo business." },
+      ],
+    },
+    contact: {
+      badge: "Inizia ora",
+      title1: "Costruiamo qualcosa di",
+      title2: "Epico?",
+      desc: "Siamo pronti a trasformare la tua visione in una piattaforma digitale ad alte prestazioni.",
+      name: "Nome",
+      email: "Email",
+      prefer: "Come preferisci essere contattato?",
+      phone: "Telefono",
+      telegram: "Telegram",
+      telegramPlaceholder: "@tuoutente",
+      message: "Messaggio",
+      messagePlaceholder: "Raccontaci un po' della tua idea...",
+      send: "Invia messaggio",
+      sending: "Invio in corso...",
+      retry: "Riprova",
+      errorTitle: "Impossibile inviare.",
+      errorDesc: "Riprova o contattaci su WhatsApp.",
+      successTitle: "Messaggio inviato!",
+      successDesc: "Ti risponderemo presto. Nel frattempo, sentiti libero di contattarci direttamente su WhatsApp.",
+      sendAnother: "Invia un altro messaggio",
+      notInformed: "Non specificato",
+    },
+    footer: { rights: "Tutti i diritti riservati." },
+  },
 };
 
 type Dict = typeof translations.pt;
@@ -538,14 +613,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("pt");
   useEffect(() => {
     const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
-    if (["pt", "en", "es", "ar", "de", "ru", "fr"].includes(saved as string)) setLangState(saved as Lang);
+    if (["pt", "en", "es", "ar", "de", "ru", "fr", "it"].includes(saved as string)) setLangState(saved as Lang);
   }, []);
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("lang", l);
     if (typeof document !== "undefined") {
       document.documentElement.lang =
-        l === "pt" ? "pt-BR" : l === "es" ? "es" : l === "ar" ? "ar" : l === "de" ? "de" : l === "ru" ? "ru" : l === "fr" ? "fr" : "en";
+        l === "pt" ? "pt-BR" : l === "es" ? "es" : l === "ar" ? "ar" : l === "de" ? "de" : l === "ru" ? "ru" : l === "fr" ? "fr" : l === "it" ? "it" : "en";
       document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
     }
   };
