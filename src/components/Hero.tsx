@@ -65,7 +65,7 @@ const marqueeItems = [
 
 function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   return (
-    <div className="hidden sm:flex items-center gap-1 p-1 rounded-full glass border border-white/10 text-[10px] font-black uppercase tracking-widest">
+    <div className="flex items-center gap-1 p-1 rounded-full glass border border-white/10 text-[10px] font-black uppercase tracking-widest">
       <button
         type="button"
         onClick={() => setLang("pt")}
