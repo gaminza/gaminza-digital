@@ -434,9 +434,9 @@ function Contact() {
                 href="https://t.me/gaminzadigital"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center p-4 glass rounded-3xl hover:border-[#0088cc]/50 hover:bg-white/5 transition-all group hover:-translate-y-2 duration-300"
+                className="flex items-center p-4 glass rounded-3xl hover:border-[#2AABEE]/50 hover:bg-white/5 transition-all group hover:-translate-y-2 duration-300"
               >
-                <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-[#0088cc] shrink-0 mr-5 group-hover:bg-[#0088cc]/20 transition-all">
+                <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-[#2AABEE] shrink-0 mr-5 group-hover:bg-[#2AABEE]/20 transition-all">
                   <FaTelegram className="w-6 h-6" />
                 </div>
                 <div>
@@ -543,7 +543,7 @@ function Footer() {
               href="https://t.me/gaminzadigital"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 hover:text-[#0088cc] transition-colors"
+              className="flex items-center gap-2 hover:text-[#2AABEE] transition-colors"
             >
               <FaTelegram className="w-4 h-4" /> Telegram
             </a>
