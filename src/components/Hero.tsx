@@ -462,10 +462,10 @@ function Contact() {
               title: "Nova mensagem do site",
               color: 0x4ade80,
               fields: [
-                { name: "Nome", value: name || "—", inline: true },
-                { name: "E-mail", value: email || "—", inline: true },
+                { name: "Nome", value: name || "—", inline: false },
+                { name: "E-mail", value: email || "—", inline: false },
                 { name: "Telefone", value: phone || "—", inline: false },
-                { name: "Mensagem", value: message || "—" },
+                { name: "Mensagem", value: message || "—", inline: false },
               ],
               timestamp: new Date().toISOString(),
             },
