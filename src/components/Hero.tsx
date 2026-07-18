@@ -87,6 +87,17 @@ const langNameInPortuguese: Record<Lang, string> = {
   it: "Italiano",
 };
 
+const langFlagEmoji: Record<Lang, string> = {
+  pt: "🇧🇷",
+  en: "🇺🇸",
+  es: "🇪🇸",
+  ar: "🇸🇦",
+  de: "🇩🇪",
+  ru: "🇷🇺",
+  fr: "🇫🇷",
+  it: "🇮🇹",
+};
+
 function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
