@@ -14,7 +14,7 @@ import {
 import { FaWhatsapp, FaTelegram } from "react-icons/fa";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useI18n, type Lang } from "@/lib/i18n";
 import logo from "@/assets/gaminza-logo.png.asset.json";
 import p1 from "@/assets/portfolio/1.webp.asset.json";
