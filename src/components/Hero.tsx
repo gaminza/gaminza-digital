@@ -454,6 +454,8 @@ function Process() {
 
 
 function Contact() {
+  const { t } = useI18n();
+  const c = t.contact;
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [phone, setPhone] = useState("");
   const [hasWhatsapp, setHasWhatsapp] = useState(false);
@@ -481,11 +483,11 @@ function Contact() {
             {
               color: 0x4ade80,
               fields: [
-                { name: "Nome", value: name || "—", inline: false },
-                { name: "E-mail", value: email || "—", inline: false },
-                { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : "Não informado", inline: false },
-                { name: "Telegram", value: hasTelegram ? telegram || "—" : "Não informado", inline: false },
-                { name: "Mensagem", value: message || "—", inline: false },
+                { name: c.name, value: name || "—", inline: false },
+                { name: c.email, value: email || "—", inline: false },
+                { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : c.notInformed, inline: false },
+                { name: c.telegram, value: hasTelegram ? telegram || "—" : c.notInformed, inline: false },
+                { name: c.message, value: message || "—", inline: false },
               ],
               timestamp: new Date().toISOString(),
             },
@@ -512,15 +514,14 @@ function Contact() {
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div>
             <span className="inline-block px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-bold uppercase tracking-[0.2em] mb-6">
-              Inicie Agora
+              {c.badge}
             </span>
             <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1]">
-              Vamos construir algo <br />
-              <span className="text-gradient">Épico?</span>
+              {c.title1} <br />
+              <span className="text-gradient">{c.title2}</span>
             </h2>
             <p className="text-gray-500 text-base mb-10 max-w-md">
-              Estamos prontos para transformar sua visão em uma plataforma digital de alta
-              performance.
+              {c.desc}
             </p>
             <div className="space-y-5">
               <a
