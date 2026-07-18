@@ -14,6 +14,7 @@ import { FaWhatsapp, FaTelegram } from "react-icons/fa";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
 import { useState, useEffect, useCallback } from "react";
+import { useI18n, type Lang } from "@/lib/i18n";
 import logo from "@/assets/gaminza-logo.png.asset.json";
 import p1 from "@/assets/portfolio/1.webp.asset.json";
 import p2 from "@/assets/portfolio/2.webp.asset.json";
@@ -62,13 +63,13 @@ const marqueeItems = [
   "Next-Gen Web",
 ];
 
-const navLinks = [
-  { id: "services", label: "Serviços" },
-  { id: "portfolio", label: "Portfólio" },
-  { id: "contact", label: "Contato" },
-];
-
 function Nav() {
+  const { t, lang, setLang } = useI18n();
+  const navLinks = [
+    { id: "services", label: t.nav.services },
+    { id: "portfolio", label: t.nav.portfolio },
+    { id: "contact", label: t.nav.contact },
+  ];
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -145,12 +146,13 @@ function Nav() {
           ))}
         </div>
         <div className="flex items-center gap-4">
+          <LangSwitcher lang={lang} setLang={setLang} />
           <a
             href="#contact"
             onClick={(e) => { e.preventDefault(); handleNavClick("contact"); }}
             className="hidden sm:block px-6 py-2 bg-white text-black text-xs font-black rounded-full uppercase transition-all hover:bg-[#4ade80] hover:scale-105 active:scale-95"
           >
-            Iniciar Projeto
+            {t.nav.start}
           </a>
           <button className="md:hidden text-white" onClick={() => setOpen(!open)}>
             <Menu />
