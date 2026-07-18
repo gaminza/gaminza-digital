@@ -441,12 +441,13 @@ function Contact() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setStatus("submitting");
 
     // Simula o envio com feedback visual elegante
     setTimeout(() => {
       setStatus("success");
-      e.currentTarget.reset();
+      form.reset();
       setTimeout(() => setStatus("idle"), 5000);
     }, 1200);
   };
