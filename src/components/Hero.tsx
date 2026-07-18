@@ -437,6 +437,21 @@ function Process() {
 
 
 function Contact() {
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus("submitting");
+
+    // Simula o envio com feedback visual elegante
+    setTimeout(() => {
+      setStatus("success");
+      form.reset();
+      setTimeout(() => setStatus("idle"), 5000);
+    }, 1200);
+  };
+
   return (
     <section id="contact" className="py-20 bg-[#050505] border-t border-white/5">
       <div className="container mx-auto px-6">
@@ -507,15 +522,13 @@ function Contact() {
           <div className="glass p-6 md:p-10 rounded-3xl relative">
             <form
               className="space-y-8 relative z-10"
-              onSubmit={(e) => {
-                e.preventDefault();
-                alert("Mensagem enviada!");
-              }}
+              onSubmit={handleSubmit}
             >
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-gray-500 ml-1">Nome</label>
                 <input
                   type="text"
+                  name="name"
                   required
                   placeholder="Nome"
                   className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
@@ -525,6 +538,7 @@ function Contact() {
                 <label className="text-xs font-bold uppercase text-gray-500 ml-1">E-mail</label>
                 <input
                   type="email"
+                  name="email"
                   required
                   placeholder="E-mail"
                   className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
@@ -534,6 +548,7 @@ function Contact() {
                 <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telefone</label>
                 <input
                   type="tel"
+                  name="phone"
                   required
                   placeholder="Telefone"
                   className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
@@ -542,6 +557,7 @@ function Contact() {
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-gray-500 ml-1">Mensagem</label>
                 <textarea
+                  name="message"
                   required
                   rows={4}
                   placeholder="Conte um pouco sobre sua ideia..."
@@ -550,11 +566,39 @@ function Contact() {
               </div>
               <button
                 type="submit"
-                className="w-full py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl hover:bg-[#4ade80] transition-all flex justify-center items-center gap-3"
+                disabled={status === "submitting"}
+                className="w-full py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl hover:bg-[#4ade80] transition-all flex justify-center items-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                <span>Enviar Mensagem</span>
-                <Send className="w-5 h-5" />
+                {status === "submitting" ? (
+                  <>
+                    <span className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                    <span>Enviando...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Enviar Mensagem</span>
+                    <Send className="w-5 h-5" />
+                  </>
+                )}
               </button>
+
+              <div
+                className={`overflow-hidden transition-all duration-500 ${
+                  status === "success" ? "max-h-24 opacity-100 mt-2" : "max-h-0 opacity-0"
+                }`}
+              >
+                <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-[#4ade80]/10 border border-[#4ade80]/30 text-[#4ade80]">
+                  <div className="w-8 h-8 rounded-full bg-[#4ade80]/20 flex items-center justify-center shrink-0">
+                    <Check className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-sm">Mensagem enviada!</p>
+                    <p className="text-xs text-[#4ade80]/80">
+                      Entraremos em contato em breve.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </form>
           </div>
         </div>
