@@ -770,6 +770,7 @@ function Contact() {
 }
 
 function Footer() {
+  const { t } = useI18n();
   return (
     <footer className="py-20 border-t border-white/5">
       <div className="container mx-auto px-6">
@@ -811,7 +812,7 @@ function Footer() {
             </a>
           </div>
           <p className="text-gray-600 text-[10px] uppercase font-bold tracking-[0.2em]">
-            © {new Date().getFullYear()} Gaminza — Todos os direitos reservados.
+            © {new Date().getFullYear()} Gaminza — {t.footer.rights}
           </p>
         </div>
       </div>
