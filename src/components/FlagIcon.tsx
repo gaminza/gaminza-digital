@@ -98,12 +98,23 @@ export function FranceFlag(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function FlagIcon({ country, className }: { country: "br" | "us" | "es" | "sa" | "de" | "ru" | "fr"; className?: string }) {
+export function ItalyFlag(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <rect width="10.67" height="24" rx="3" fill="#009246" />
+      <rect x="10.67" width="10.66" height="24" fill="#FFFFFF" />
+      <rect x="21.33" width="10.67" height="24" rx="3" fill="#CE2B37" />
+    </svg>
+  );
+}
+
+export function FlagIcon({ country, className }: { country: "br" | "us" | "es" | "sa" | "de" | "ru" | "fr" | "it"; className?: string }) {
   if (country === "br") return <BrazilFlag className={className} />;
   if (country === "es") return <SpainFlag className={className} />;
   if (country === "sa") return <SaudiFlag className={className} />;
   if (country === "de") return <GermanyFlag className={className} />;
   if (country === "ru") return <RussiaFlag className={className} />;
   if (country === "fr") return <FranceFlag className={className} />;
+  if (country === "it") return <ItalyFlag className={className} />;
   return <UsaFlag className={className} />;
 }
