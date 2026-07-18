@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Lang = "pt" | "en";
+export type Lang = "pt" | "en" | "es";
 
 export const translations = {
   pt: {
@@ -153,6 +153,81 @@ export const translations = {
     },
     footer: { rights: "All rights reserved." },
   },
+  es: {
+    nav: { services: "Servicios", portfolio: "Portafolio", contact: "Contacto", start: "Iniciar Proyecto" },
+    hero: {
+      badge: "Development Studio",
+      title1: "Diseño que",
+      title2: "Transforma",
+      title3: "Siguiente Nivel.",
+      cta: "Iniciar Proyecto",
+      portfolio: "Ver Portafolio",
+      desc: "Sitios web, Landing Pages y Sistemas que combinan estética premium con ingeniería de alto rendimiento para escalar tu negocio.",
+      stat1: "Proyectos Realizados",
+      stat2: "Satisfacción",
+    },
+    services: {
+      kicker: "Nuestra Experiencia",
+      title1: "Servicios enfocados en",
+      title2: "Crecimiento",
+      desc: "Usamos las tecnologías más modernas del mercado para garantizar que tu sitio sea rápido, seguro y escalable.",
+      landing: {
+        title: "Landing Pages",
+        desc: "Páginas de alta conversión optimizadas para transformar visitantes en clientes fieles. Diseño enfocado en UX y copywriting persuasivo.",
+        f: ["Alta Conversión", "Mobile First"],
+      },
+      ecom: {
+        title: "E-commerce",
+        desc: "Tiendas online robustas y escalables. Gestión de inventario, integración de pagos y experiencia de compra fluida.",
+        f: ["Pagos Seguros", "Panel Admin"],
+      },
+      platform: {
+        title: "Plataformas Web",
+        desc: "Sistemas web complejos y personalizados. Portales, SaaS y dashboards corporativos con arquitectura escalable.",
+        f: ["APIs Personalizadas", "Seguridad Enterprise"],
+      },
+      sites: {
+        title: "Sitios Web",
+        desc: "Sitios institucionales modernos para empresas que buscan autoridad digital. Diseño responsivo, veloz y totalmente personalizado.",
+        f: ["Diseño Exclusivo", "SEO Optimizado"],
+      },
+    },
+    portfolio: { kicker: "Portafolio", title1: "Proyectos que", title2: "Impactan" },
+    process: {
+      kicker: "Cómo Trabajamos",
+      title1: "El Proceso",
+      title2: "Gaminza",
+      steps: [
+        { title: "Estrategia & UX", desc: "Analizamos tu mercado y diseñamos el recorrido ideal para tu usuario." },
+        { title: "Diseño de Elite", desc: "Creamos interfaces exclusivas enfocadas en estética premium y conversión." },
+        { title: "Desarrollo", desc: "Convertimos el diseño en código performático, seguro y listo para escalar tu negocio." },
+      ],
+    },
+    contact: {
+      badge: "Comienza Ahora",
+      title1: "¿Construimos algo",
+      title2: "Épico?",
+      desc: "Estamos listos para transformar tu visión en una plataforma digital de alto rendimiento.",
+      name: "Nombre",
+      email: "Correo",
+      prefer: "¿Cómo prefieres recibir nuestro contacto?",
+      phone: "Teléfono",
+      telegram: "Telegram",
+      telegramPlaceholder: "@tuusuario",
+      message: "Mensaje",
+      messagePlaceholder: "Cuéntanos un poco sobre tu idea...",
+      send: "Enviar Mensaje",
+      sending: "Enviando...",
+      retry: "Intentar de nuevo",
+      errorTitle: "No se pudo enviar.",
+      errorDesc: "Intenta de nuevo o escríbenos por WhatsApp.",
+      successTitle: "¡Mensaje enviado!",
+      successDesc: "Nos pondremos en contacto contigo pronto. Mientras tanto, no dudes en escribirnos por WhatsApp.",
+      sendAnother: "Enviar otro mensaje",
+      notInformed: "No informado",
+    },
+    footer: { rights: "Todos los derechos reservados." },
+  },
 };
 
 type Dict = typeof translations.pt;
@@ -163,12 +238,13 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("pt");
   useEffect(() => {
     const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
-    if (saved === "pt" || saved === "en") setLangState(saved);
+    if (saved === "pt" || saved === "en" || saved === "es") setLangState(saved);
   }, []);
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("lang", l);
-    if (typeof document !== "undefined") document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
+    if (typeof document !== "undefined")
+      document.documentElement.lang = l === "pt" ? "pt-BR" : l === "es" ? "es" : "en";
   };
   return (
     <I18nContext.Provider value={{ lang, setLang, t: translations[lang] as Dict }}>
