@@ -97,12 +97,12 @@ function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => voi
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2.5 pl-3 pr-4 py-2 rounded-full glass border border-white/10 text-xs font-black uppercase tracking-wider text-white hover:bg-white/5 transition-colors"
+        className="flex items-center gap-2 sm:gap-2.5 pl-2.5 pr-3 sm:pl-3 sm:pr-4 py-2 rounded-full glass border border-white/10 text-xs font-black uppercase tracking-wider text-white hover:bg-white/5 transition-colors"
         aria-label={current.aria}
         aria-expanded={open}
       >
         <FlagIcon country={current.country} className="w-5 h-4 rounded-sm" aria-hidden />
-        <span>{current.label}</span>
+        <span className="hidden sm:inline">{current.label}</span>
         <ChevronDown
           className={`w-3.5 h-3.5 text-white/60 transition-transform ${open ? "rotate-180" : ""}`}
         />
@@ -216,7 +216,7 @@ function Nav() {
             </a>
           ))}
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           <LangSwitcher lang={lang} setLang={setLang} />
           <a
             href="#contact"

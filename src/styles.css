@@ -425,9 +425,14 @@ a[href^="#"]:active {
 
 @media (max-width: 768px) {
   .portfolio-card-marquee { width: 300px; }
-  .hero-title { font-size: 3.5rem; }
-  .header-pill { padding: 0.5rem 1rem; width: 95%; }
+  .hero-title { font-size: 2.75rem; letter-spacing: -0.03em; }
+  .header-pill { padding: 0.5rem 0.75rem; width: 94%; }
   .blob-1, .blob-2 { display: none; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 2.25rem; }
+  .header-pill { padding: 0.4rem 0.6rem; width: 96%; }
 }
 
 /* react-international-phone dark theme overrides */
