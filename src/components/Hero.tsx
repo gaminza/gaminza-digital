@@ -11,6 +11,8 @@ import {
   Instagram,
 } from "lucide-react";
 import { FaWhatsapp, FaTelegram } from "react-icons/fa";
+import { PhoneInput } from "react-international-phone";
+import "react-international-phone/style.css";
 import { useState, useEffect, useCallback } from "react";
 import logo from "@/assets/gaminza-logo.png.asset.json";
 import p1 from "@/assets/portfolio/1.webp.asset.json";
@@ -438,6 +440,7 @@ function Process() {
 
 function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [phone, setPhone] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -445,7 +448,6 @@ function Contact() {
     const data = new FormData(form);
     const name = String(data.get("name") ?? "");
     const email = String(data.get("email") ?? "");
-    const phone = String(data.get("phone") ?? "");
     const message = String(data.get("message") ?? "");
 
     const webhook = "https://discord.com/api/webhooks/1473937534311600208/x9mYzeJQ7AAqTqaGYXECaCT6hOgKIzy0JSswec1eQ7j0QACSHg4BZZrxCv_P-xItkZlX";
@@ -575,12 +577,18 @@ function Contact() {
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telefone</label>
-                <input
-                  type="tel"
+                <PhoneInput
+                  defaultCountry="br"
+                  value={phone}
+                  onChange={(value) => setPhone(value)}
+                  inputClassName="phone-input-field"
+                  countrySelectorStyleProps={{
+                    buttonClassName: "phone-country-button",
+                    dropdownStyleProps: { className: "phone-country-dropdown" },
+                  }}
+                  className="phone-input-wrapper"
                   name="phone"
                   required
-                  placeholder="Telefone"
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
                 />
               </div>
               <div className="space-y-2">
