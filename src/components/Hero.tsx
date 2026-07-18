@@ -194,6 +194,9 @@ function Nav() {
               {link.label}
             </a>
           ))}
+          <div className="flex justify-center pt-2">
+            <LangSwitcher lang={lang} setLang={setLang} />
+          </div>
         </div>
       )}
     </header>
