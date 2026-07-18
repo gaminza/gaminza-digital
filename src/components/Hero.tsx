@@ -505,7 +505,7 @@ function Process() {
 
 
 function Contact() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const c = t.contact;
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [phone, setPhone] = useState("");
@@ -539,6 +539,7 @@ function Contact() {
                 { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : "Não informado", inline: false },
                 { name: "Telegram", value: hasTelegram ? telegram || "—" : "Não informado", inline: false },
                 { name: "Mensagem", value: message || "—", inline: false },
+                { name: "Idioma", value: lang.toUpperCase(), inline: false },
               ],
               timestamp: new Date().toISOString(),
             },
