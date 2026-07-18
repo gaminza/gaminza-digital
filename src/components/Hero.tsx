@@ -711,6 +711,7 @@ export function Hero() {
         <Contact />
         </main>
         <Footer />
+        <ContactPopup />
       </div>
     </div>
   );
