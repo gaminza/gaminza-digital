@@ -826,13 +826,13 @@ function Footer() {
     <footer className="py-20 border-t border-white/5">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-12">
-          <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection("home"); }} className="flex items-center gap-3 group">
+          <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection("home"); }} className="flex items-center gap-3">
             <img
               src={logo.url}
               alt="Gaminza"
-              className="h-8 w-auto grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all"
+              className="h-8 w-auto transition-all"
             />
-            <span className="text-xl font-black tracking-tighter uppercase opacity-50 group-hover:opacity-100 transition-all">
+            <span className="text-xl font-black tracking-tighter uppercase transition-all">
               Gaminza
             </span>
           </a>
