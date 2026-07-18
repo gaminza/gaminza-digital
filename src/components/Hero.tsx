@@ -421,29 +421,17 @@ function Portfolio() {
 }
 
 function Process() {
-  const steps = [
-    {
-      title: "Estratégia & UX",
-      desc: "Analisamos seu mercado e desenhamos a jornada ideal para o seu usuário.",
-    },
-    {
-      title: "Design de Elite",
-      desc: "Criamos interfaces exclusivas com foco em estética premium e conversão.",
-    },
-    {
-      title: "Desenvolvimento",
-      desc: "Transformamos o design em código performático, seguro e pronto para escalar seu negócio.",
-    },
-  ];
+  const { t } = useI18n();
+  const steps = t.process.steps;
   return (
     <section id="process" className="py-20 md:py-32">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center mb-16 md:mb-24">
           <h2 className="text-[#4ade80] font-bold uppercase tracking-widest text-sm mb-4">
-            Como Trabalhamos
+            {t.process.kicker}
           </h2>
           <h3 className="text-4xl md:text-5xl font-bold">
-            O Processo <span className="text-gradient">Gaminza</span>
+            {t.process.title1} <span className="text-gradient">{t.process.title2}</span>
           </h3>
         </div>
         <div className="grid md:grid-cols-3 gap-12 relative">
