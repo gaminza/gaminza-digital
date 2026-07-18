@@ -108,7 +108,7 @@ function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => voi
         />
       </button>
       {open && (
-        <div className="absolute top-full right-0 mt-2 min-w-[18rem] rounded-2xl glass border border-white/10 p-2 grid grid-cols-2 gap-2 z-50 shadow-2xl">
+        <div className="absolute top-full right-0 mt-2 min-w-[18rem] rounded-2xl bg-[#0B1120] border border-white/10 p-2 grid grid-cols-2 gap-2 z-50 shadow-2xl">
           {(Object.keys(langMeta) as Lang[]).map((l) => (
             <button
               key={l}
