@@ -1,6 +1,6 @@
 import type { Lang } from "@/lib/i18n";
 
-export const SITE_URL = "https://gaminza-digital.lovable.app";
+export const SITE_URL = "https://gaminza-digital.vercel.app";
 export const OG_IMAGE_URL = `${SITE_URL}/media/gaminza-logo.png`;
 
 export const ALL_LANGS: Lang[] = ["pt", "en", "es", "ar", "de", "ru", "fr", "it"];
