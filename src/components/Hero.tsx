@@ -448,6 +448,7 @@ function Contact() {
     const data = new FormData(form);
     const name = String(data.get("name") ?? "");
     const email = String(data.get("email") ?? "");
+    const telegram = String(data.get("telegram") ?? "");
     const message = String(data.get("message") ?? "");
 
     const webhook = "https://discord.com/api/webhooks/1473937534311600208/x9mYzeJQ7AAqTqaGYXECaCT6hOgKIzy0JSswec1eQ7j0QACSHg4BZZrxCv_P-xItkZlX";
