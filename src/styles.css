@@ -429,3 +429,60 @@ a[href^="#"]:active {
   .header-pill { padding: 0.5rem 1rem; width: 95%; }
   .blob-1, .blob-2 { display: none; }
 }
+
+/* react-international-phone dark theme overrides */
+.phone-input-wrapper {
+  width: 100%;
+}
+.phone-input-wrapper .react-international-phone-input-container {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+}
+.phone-input-wrapper .react-international-phone-country-selector-button {
+  height: 100%;
+  min-height: 58px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-right: none;
+  border-radius: 1rem 0 0 1rem;
+  padding: 0 0.75rem;
+  color: white;
+  transition: all 0.2s ease;
+}
+.phone-input-wrapper .react-international-phone-country-selector-button:hover {
+  background: rgba(255,255,255,0.1);
+}
+.phone-input-wrapper .react-international-phone-input {
+  flex: 1;
+  width: 100%;
+  min-height: 58px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 0 1rem 1rem 0;
+  padding: 0 1.5rem;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.phone-input-wrapper .react-international-phone-input::placeholder {
+  color: rgba(255,255,255,0.35);
+}
+.phone-input-wrapper .react-international-phone-input:focus {
+  border-color: #4ade80;
+}
+.phone-input-wrapper .react-international-phone-country-selector-dropdown {
+  background: #0f0f0f;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.8);
+  color: white;
+}
+.phone-input-wrapper .react-international-phone-country-selector-dropdown__list-item:hover {
+  background: rgba(255,255,255,0.1);
+}
+.phone-input-wrapper .react-international-phone-country-selector-dropdown__list-item--focused,
+.phone-input-wrapper .react-international-phone-country-selector-dropdown__list-item--selected {
+  background: rgba(74,222,128,0.15);
+}
