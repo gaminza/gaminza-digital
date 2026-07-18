@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Lang = "pt" | "en" | "es" | "ar";
+export type Lang = "pt" | "en" | "es" | "ar" | "de";
 
 export const translations = {
   pt: {
@@ -303,6 +303,81 @@ export const translations = {
     },
     footer: { rights: "جميع الحقوق محفوظة." },
   },
+  de: {
+    nav: { services: "Leistungen", portfolio: "Portfolio", contact: "Kontakt", start: "Projekt starten" },
+    hero: {
+      badge: "Development Studio",
+      title1: "Design, das",
+      title2: "transformiert",
+      title3: "Nächste Stufe.",
+      cta: "Projekt starten",
+      portfolio: "Portfolio ansehen",
+      desc: "Websites, Landing Pages und Systeme, die Premium-Ästhetik mit leistungsstarker Engineering-Kompetenz verbinden, um Ihr Unternehmen zu skalieren.",
+      stat1: "Umgesetzte Projekte",
+      stat2: "Zufriedenheit",
+    },
+    services: {
+      kicker: "Unsere Expertise",
+      title1: "Leistungen fokussiert auf",
+      title2: "Wachstum",
+      desc: "Wir nutzen die modernsten Technologien am Markt, damit Ihre Website schnell, sicher und skalierbar ist.",
+      landing: {
+        title: "Landing Pages",
+        desc: "Conversion-starke Seiten, optimiert, um Besucher in treue Kunden zu verwandeln. UX-fokussiertes Design und überzeugendes Copywriting.",
+        f: ["Hohe Conversion", "Mobile First"],
+      },
+      ecom: {
+        title: "E-Commerce",
+        desc: "Robuste und skalierbare Online-Shops. Bestandsverwaltung, Zahlungsintegration und ein reibungsloses Einkaufserlebnis.",
+        f: ["Sichere Zahlungen", "Admin-Dashboard"],
+      },
+      platform: {
+        title: "Web-Plattformen",
+        desc: "Komplexe, maßgeschneiderte Websysteme. Portale, SaaS und Unternehmens-Dashboards mit skalierbarer Architektur.",
+        f: ["Individuelle APIs", "Enterprise-Sicherheit"],
+      },
+      sites: {
+        title: "Websites",
+        desc: "Moderne Unternehmenswebsites für Firmen, die digitale Autorität suchen. Responsives, schnelles und vollständig individuelles Design.",
+        f: ["Exklusives Design", "SEO-optimiert"],
+      },
+    },
+    portfolio: { kicker: "Portfolio", title1: "Projekte, die", title2: "wirken" },
+    process: {
+      kicker: "So arbeiten wir",
+      title1: "Der",
+      title2: "Gaminza-Prozess",
+      steps: [
+        { title: "Strategie & UX", desc: "Wir analysieren Ihren Markt und entwerfen die ideale Reise für Ihre Nutzer." },
+        { title: "Elite-Design", desc: "Wir gestalten exklusive Interfaces mit Fokus auf Premium-Ästhetik und Conversion." },
+        { title: "Entwicklung", desc: "Wir verwandeln das Design in performanten, sicheren Code, bereit für die Skalierung Ihres Geschäfts." },
+      ],
+    },
+    contact: {
+      badge: "Jetzt starten",
+      title1: "Bauen wir etwas",
+      title2: "Episches?",
+      desc: "Wir sind bereit, Ihre Vision in eine leistungsstarke digitale Plattform zu verwandeln.",
+      name: "Name",
+      email: "E-Mail",
+      prefer: "Wie möchten Sie kontaktiert werden?",
+      phone: "Telefon",
+      telegram: "Telegram",
+      telegramPlaceholder: "@deinbenutzername",
+      message: "Nachricht",
+      messagePlaceholder: "Erzählen Sie uns kurz von Ihrer Idee...",
+      send: "Nachricht senden",
+      sending: "Wird gesendet...",
+      retry: "Erneut versuchen",
+      errorTitle: "Senden fehlgeschlagen.",
+      errorDesc: "Versuchen Sie es erneut oder schreiben Sie uns über WhatsApp.",
+      successTitle: "Nachricht gesendet!",
+      successDesc: "Wir melden uns in Kürze. In der Zwischenzeit können Sie uns gerne direkt über WhatsApp kontaktieren.",
+      sendAnother: "Weitere Nachricht senden",
+      notInformed: "Nicht angegeben",
+    },
+    footer: { rights: "Alle Rechte vorbehalten." },
+  },
 };
 
 type Dict = typeof translations.pt;
@@ -313,13 +388,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("pt");
   useEffect(() => {
     const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
-    if (saved === "pt" || saved === "en" || saved === "es" || saved === "ar") setLangState(saved);
+    if (saved === "pt" || saved === "en" || saved === "es" || saved === "ar" || saved === "de") setLangState(saved);
   }, []);
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("lang", l);
     if (typeof document !== "undefined") {
-      document.documentElement.lang = l === "pt" ? "pt-BR" : l === "es" ? "es" : l === "ar" ? "ar" : "en";
+      document.documentElement.lang =
+        l === "pt" ? "pt-BR" : l === "es" ? "es" : l === "ar" ? "ar" : l === "de" ? "de" : "en";
       document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
     }
   };
