@@ -76,6 +76,17 @@ const langMeta: Record<Lang, { label: string; country: "br" | "us" | "es" | "sa"
   it: { label: "Italiano", country: "it", aria: "Italiano" },
 };
 
+const langNameInPortuguese: Record<Lang, string> = {
+  pt: "Português",
+  en: "Inglês",
+  es: "Espanhol",
+  ar: "Árabe",
+  de: "Alemão",
+  ru: "Russo",
+  fr: "Francês",
+  it: "Italiano",
+};
+
 function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
