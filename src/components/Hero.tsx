@@ -65,7 +65,7 @@ const marqueeItems = [
   "Next-Gen Web",
 ];
 
-const langMeta: Record<Lang, { label: string; country: "br" | "us" | "es" | "sa" | "de" | "ru" | "fr"; aria: string }> = {
+const langMeta: Record<Lang, { label: string; country: "br" | "us" | "es" | "sa" | "de" | "ru" | "fr" | "it"; aria: string }> = {
   pt: { label: "Português", country: "br", aria: "Português" },
   en: { label: "English", country: "us", aria: "English" },
   es: { label: "Español", country: "es", aria: "Español" },
@@ -73,6 +73,7 @@ const langMeta: Record<Lang, { label: string; country: "br" | "us" | "es" | "sa"
   de: { label: "Deutsch", country: "de", aria: "Deutsch" },
   ru: { label: "Русский", country: "ru", aria: "Русский" },
   fr: { label: "Français", country: "fr", aria: "Français" },
+  it: { label: "Italiano", country: "it", aria: "Italiano" },
 };
 
 function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
