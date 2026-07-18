@@ -63,6 +63,29 @@ const marqueeItems = [
   "Next-Gen Web",
 ];
 
+function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+  return (
+    <div className="hidden sm:flex items-center gap-1 p-1 rounded-full glass border border-white/10 text-[10px] font-black uppercase tracking-widest">
+      <button
+        type="button"
+        onClick={() => setLang("pt")}
+        className={`px-2.5 py-1 rounded-full transition-all ${lang === "pt" ? "bg-[#4ade80] text-black" : "text-gray-400 hover:text-white"}`}
+        aria-label="Português"
+      >
+        PT
+      </button>
+      <button
+        type="button"
+        onClick={() => setLang("en")}
+        className={`px-2.5 py-1 rounded-full transition-all ${lang === "en" ? "bg-[#4ade80] text-black" : "text-gray-400 hover:text-white"}`}
+        aria-label="English"
+      >
+        EN
+      </button>
+    </div>
+  );
+}
+
 function Nav() {
   const { t, lang, setLang } = useI18n();
   const navLinks = [
