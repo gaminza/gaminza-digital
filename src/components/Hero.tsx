@@ -9,6 +9,7 @@ import {
   Instagram,
   ChevronDown,
   X,
+  Check,
 } from "lucide-react";
 import { FaWhatsapp, FaTelegram } from "react-icons/fa";
 import { FlagIcon } from "@/components/FlagIcon";
