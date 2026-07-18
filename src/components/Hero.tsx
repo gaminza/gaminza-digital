@@ -538,22 +538,24 @@ function Footer() {
 
 export function Hero() {
   return (
-    <div className="bg-[#050505] text-white min-h-screen relative">
-      <div className="fixed inset-0 pointer-events-none -z-10 bg-black">
+    <div className="text-white min-h-screen relative">
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" style={{ background: "#050505" }}>
         <div className="bg-grid" />
         <div className="blob blob-1 animate-pulse-slow" />
         <div className="blob blob-2 animate-pulse-slow" style={{ animationDelay: "3s" }} />
       </div>
-      <Nav />
-      <main>
+      <div className="relative z-10">
+        <Nav />
+        <main>
         <HeroSection />
         <Services />
         <Marquee />
         <Portfolio />
         <Process />
         <Contact />
-      </main>
-      <Footer />
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 }
