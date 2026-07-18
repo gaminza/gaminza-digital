@@ -65,9 +65,9 @@ const marqueeItems = [
   "Next-Gen Web",
 ];
 
-const langMeta: Record<Lang, { label: string; flag: string; aria: string }> = {
-  pt: { label: "Português", flag: "🇧🇷", aria: "Português" },
-  en: { label: "English", flag: "🇺🇸", aria: "English" },
+const langMeta: Record<Lang, { label: string; country: "br" | "us"; aria: string }> = {
+  pt: { label: "Português", country: "br", aria: "Português" },
+  en: { label: "English", country: "us", aria: "English" },
 };
 
 function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
@@ -95,9 +95,7 @@ function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => voi
         aria-label={current.aria}
         aria-expanded={open}
       >
-        <span className="text-base leading-none" aria-hidden>
-          {current.flag}
-        </span>
+        <FlagIcon country={current.country} className="w-5 h-4 rounded-sm" aria-hidden />
         <span>{current.label}</span>
         <ChevronDown
           className={`w-3.5 h-3.5 text-white/60 transition-transform ${open ? "rotate-180" : ""}`}
@@ -120,9 +118,7 @@ function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => voi
               }`}
               aria-label={langMeta[l].aria}
             >
-              <span className="text-base leading-none" aria-hidden>
-                {langMeta[l].flag}
-              </span>
+              <FlagIcon country={langMeta[l].country} className="w-5 h-4 rounded-sm" aria-hidden />
               <span>{langMeta[l].label}</span>
             </button>
           ))}
