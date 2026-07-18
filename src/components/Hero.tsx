@@ -65,11 +65,12 @@ const marqueeItems = [
   "Next-Gen Web",
 ];
 
-const langMeta: Record<Lang, { label: string; country: "br" | "us" | "es" | "sa"; aria: string }> = {
+const langMeta: Record<Lang, { label: string; country: "br" | "us" | "es" | "sa" | "de"; aria: string }> = {
   pt: { label: "Português", country: "br", aria: "Português" },
   en: { label: "English", country: "us", aria: "English" },
   es: { label: "Español", country: "es", aria: "Español" },
   ar: { label: "العربية", country: "sa", aria: "العربية" },
+  de: { label: "Deutsch", country: "de", aria: "Deutsch" },
 };
 
 function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
