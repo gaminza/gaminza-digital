@@ -6,7 +6,6 @@ import {
   Layers,
   Monitor,
   Check,
-  Clock,
   Send,
   Menu,
   Instagram,
