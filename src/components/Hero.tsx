@@ -171,8 +171,13 @@ type ServiceProps = {
 };
 
 function ServiceCard({ icon, color, title, desc, features }: ServiceProps) {
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  };
   return (
-    <div className="premium-card group">
+    <div className="premium-card group" onMouseMove={handleMouseMove}>
       <div
         className="w-16 h-16 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform"
         style={{ backgroundColor: `${color}1a`, color }}
