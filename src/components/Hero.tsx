@@ -439,17 +439,51 @@ function Process() {
 function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    setStatus("submitting");
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "");
+    const email = String(data.get("email") ?? "");
+    const phone = String(data.get("phone") ?? "");
+    const message = String(data.get("message") ?? "");
 
-    // Simula o envio com feedback visual elegante
-    setTimeout(() => {
+    const webhook = import.meta.env.VITE_DISCORD_WEBHOOK_URL as string | undefined;
+    if (!webhook) {
+      setStatus("error");
+      return;
+    }
+
+    setStatus("submitting");
+    try {
+      const res = await fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: "Gaminza • Contato",
+          embeds: [
+            {
+              title: "Nova mensagem do site",
+              color: 0x4ade80,
+              fields: [
+                { name: "Nome", value: name || "—", inline: true },
+                { name: "E-mail", value: email || "—", inline: true },
+                { name: "Telefone", value: phone || "—", inline: false },
+                { name: "Mensagem", value: message || "—" },
+              ],
+              timestamp: new Date().toISOString(),
+            },
+          ],
+        }),
+      });
+      if (!res.ok) throw new Error("Falha no envio");
       setStatus("success");
       form.reset();
       setTimeout(() => setStatus("idle"), 5000);
-    }, 1200);
+    } catch {
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 5000);
+    }
   };
 
   return (
@@ -595,6 +629,24 @@ function Contact() {
                     <p className="font-bold text-sm">Mensagem enviada!</p>
                     <p className="text-xs text-[#4ade80]/80">
                       Entraremos em contato em breve.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                className={`overflow-hidden transition-all duration-500 ${
+                  status === "error" ? "max-h-24 opacity-100 mt-2" : "max-h-0 opacity-0"
+                }`}
+              >
+                <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400">
+                  <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center shrink-0">
+                    <span className="font-black">!</span>
+                  </div>
+                  <div>
+                    <p className="font-bold text-sm">Não foi possível enviar.</p>
+                    <p className="text-xs text-red-400/80">
+                      Tente novamente ou fale pelo WhatsApp.
                     </p>
                   </div>
                 </div>
