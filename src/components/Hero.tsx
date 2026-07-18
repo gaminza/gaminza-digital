@@ -70,7 +70,6 @@ function Nav() {
         <div className="hidden md:flex gap-10 items-center text-xs font-bold uppercase tracking-widest text-gray-400">
           <a href="#services" className="hover:text-[#4ade80] transition-colors">Serviços</a>
           <a href="#portfolio" className="hover:text-[#4ade80] transition-colors">Portfólio</a>
-          <a href="#pricing" className="hidden lg:block hover:text-[#4ade80] transition-colors">Planos</a>
           <a href="#contact" className="hover:text-[#4ade80] transition-colors">Contato</a>
         </div>
         <div className="flex items-center gap-4">
@@ -89,7 +88,6 @@ function Nav() {
         <div className="absolute top-full left-0 w-full glass mt-2 p-6 flex flex-col gap-4 text-center font-bold uppercase tracking-widest text-sm z-40">
           <a href="#services" onClick={() => setOpen(false)}>Serviços</a>
           <a href="#portfolio" onClick={() => setOpen(false)}>Portfólio</a>
-          <a href="#pricing" onClick={() => setOpen(false)}>Planos</a>
           <a href="#contact" onClick={() => setOpen(false)}>Contato</a>
         </div>
       )}
@@ -345,148 +343,6 @@ function Process() {
   );
 }
 
-type PlanProps = {
-  name: string;
-  sub: string;
-  desc: string;
-  delivery: string;
-  color: string;
-  features: string[];
-  featured?: boolean;
-  performance?: string;
-  delay?: number;
-};
-
-function PricingCard({ name, sub, desc, delivery, color, features, featured, performance }: PlanProps) {
-  const wrapClasses = featured
-    ? "glass p-10 rounded-[3.5rem] relative group border-2 transition-all duration-500 lg:scale-110 z-30"
-    : "glass p-10 rounded-[3.5rem] relative overflow-hidden group border transition-all duration-500 lg:scale-95 lg:opacity-80 hover:opacity-100 hover:scale-100 z-10";
-  return (
-    <div
-      className={wrapClasses}
-      style={{
-        borderColor: featured ? color : `${color}33`,
-        boxShadow: featured ? `0 20px 60px ${color}33` : undefined,
-      }}
-    >
-      {featured && <div className="featured-badge">Mais escolhido 🔥</div>}
-      <div className="relative z-10">
-        <h3 className="text-3xl font-black uppercase mb-4">{name}</h3>
-        <p className={`${featured ? "text-gray-100" : "text-gray-300"} font-bold mb-2`}>
-          {sub}
-        </p>
-        <p className={`${featured ? "text-gray-400" : "text-gray-500"} text-sm mb-6 leading-relaxed`}>
-          {desc}
-        </p>
-        <div className="mb-10 text-sm font-bold flex items-center gap-2" style={{ color }}>
-          <Clock className="w-4 h-4" /> {delivery}
-        </div>
-        <a
-          href="#contact"
-          className="flex items-center justify-center w-full py-5 font-black uppercase tracking-widest rounded-2xl hover:scale-[1.03] transition-all mb-10 text-xs text-center px-4"
-          style={{
-            backgroundColor: color,
-            color: "#000",
-            boxShadow: `0 10px 30px ${color}4d`,
-          }}
-        >
-          QUERO ESSE PLANO
-        </a>
-        {performance && (
-          <div
-            className="text-[10px] font-black uppercase tracking-widest mb-6 flex items-center gap-2"
-            style={{ color }}
-          >
-            <span>{performance}</span>
-          </div>
-        )}
-        <ul className="space-y-4 text-sm">
-          {features.map((f) => (
-            <li
-              key={f}
-              className={`flex items-start gap-3 ${featured ? "text-gray-100" : "text-gray-400"}`}
-            >
-              <Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color }} />
-              <span>{f}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
-
-function Pricing() {
-  return (
-    <section id="pricing" className="py-20 md:py-32 relative">
-      <div className="container mx-auto px-6 text-white">
-        <div className="text-center mb-20">
-          <span className="inline-block px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-bold uppercase tracking-[0.2em] mb-6">
-            Planos Disponíveis
-          </span>
-          <h2 className="text-4xl md:text-6xl font-black mb-6">
-            Um investimento que <br />
-            <span className="text-gradient">traz resultados.</span>
-          </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg italic">
-            Dê o passo certo para dobrar suas vendas com a solução ideal!
-          </p>
-        </div>
-        <div className="grid lg:grid-cols-3 gap-8 lg:gap-4 max-w-7xl mx-auto items-center py-10">
-          <PricingCard
-            name="PRO"
-            sub="Landing Page"
-            desc="Uma página focada em gerar leads e vendas rápidas. Ideal para campanhas e tráfego pago."
-            delivery="Entrega em até 7 dias"
-            color="#b166ff"
-            features={[
-              "Design estratégico (foco em conversão)",
-              "Estrutura de landing page (headline, CTA, provas)",
-              "Integração com qualquer forma de contato",
-              "Responsivo (mobile perfeito)",
-              "Otimização de velocidade",
-            ]}
-          />
-          <PricingCard
-            featured
-            name="ESPECIAL"
-            sub="Site Institucional"
-            desc="Seu negócio com presença profissional e autoridade online. Ideal para empresas que querem se posicionar."
-            delivery="Entrega em até 12 dias"
-            color="#ccff00"
-            features={[
-              "Tudo do plano PRO",
-              "Até 5 páginas (Home, Sobre, Serviços, Contato...)",
-              "Estrutura profissional de navegação",
-              "SEO básico (Google)",
-              "Integração com APIs",
-              "Design completo e personalizado",
-              "Criação da Copy",
-              "Suporte 30 Dias",
-            ]}
-          />
-          <PricingCard
-            name="ELITE"
-            sub="E-commerce / Plataforma"
-            desc="Sistema completo para vender online todos os dias. Ideal para quem quer faturar alto e escalar."
-            delivery="Entrega em até 20 dias"
-            color="#facc15"
-            performance="💎 Máxima performance e escalabilidade"
-            features={[
-              "Tudo do plano ESPECIAL",
-              "Loja / Plataforma virtual completa",
-              "Integração com pagamentos",
-              "Carrinho + checkout otimizado",
-              "Configuração de frete",
-              "Painel de Gestão",
-              "Treinamento rápido de uso",
-            ]}
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function Contact() {
   return (
@@ -680,7 +536,6 @@ export function Hero() {
         <Marquee />
         <Portfolio />
         <Process />
-        <Pricing />
         <Contact />
       </main>
       <Footer />
