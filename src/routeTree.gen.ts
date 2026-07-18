@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as ItRouteImport } from './routes/it'
 import { Route as FrRouteImport } from './routes/fr'
@@ -18,6 +19,11 @@ import { Route as DeRouteImport } from './routes/de'
 import { Route as ArRouteImport } from './routes/ar'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RuRoute = RuRouteImport.update({
   id: '/ru',
   path: '/ru',
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/fr': typeof FrRoute
   '/it': typeof ItRoute
   '/ru': typeof RuRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/fr': typeof FrRoute
   '/it': typeof ItRoute
   '/ru': typeof RuRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,13 +97,42 @@ export interface FileRoutesById {
   '/fr': typeof FrRoute
   '/it': typeof ItRoute
   '/ru': typeof RuRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ar' | '/de' | '/en' | '/es' | '/fr' | '/it' | '/ru'
+  fullPaths:
+    | '/'
+    | '/ar'
+    | '/de'
+    | '/en'
+    | '/es'
+    | '/fr'
+    | '/it'
+    | '/ru'
+    | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ar' | '/de' | '/en' | '/es' | '/fr' | '/it' | '/ru'
-  id: '__root__' | '/' | '/ar' | '/de' | '/en' | '/es' | '/fr' | '/it' | '/ru'
+  to:
+    | '/'
+    | '/ar'
+    | '/de'
+    | '/en'
+    | '/es'
+    | '/fr'
+    | '/it'
+    | '/ru'
+    | '/sitemap.xml'
+  id:
+    | '__root__'
+    | '/'
+    | '/ar'
+    | '/de'
+    | '/en'
+    | '/es'
+    | '/fr'
+    | '/it'
+    | '/ru'
+    | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -107,10 +144,18 @@ export interface RootRouteChildren {
   FrRoute: typeof FrRoute
   ItRoute: typeof ItRoute
   RuRoute: typeof RuRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ru': {
       id: '/ru'
       path: '/ru'
@@ -179,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   FrRoute: FrRoute,
   ItRoute: ItRoute,
   RuRoute: RuRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
