@@ -581,10 +581,10 @@ function Contact() {
                   <Check className="w-10 h-10 text-black" />
                 </div>
                 <h3 className="text-3xl md:text-4xl font-black mb-4 text-black">
-                  Mensagem enviada!
+                  {c.successTitle}
                 </h3>
                 <p className="text-black/70 max-w-sm mx-auto mb-10">
-                  Entraremos em contato em breve. Enquanto isso, sinta-se à vontade para falar direto pelo WhatsApp.
+                  {c.successDesc}
                 </p>
                 <div className="flex justify-center">
                   <button
@@ -597,7 +597,7 @@ function Contact() {
                     }}
                     className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-black text-white font-black uppercase tracking-widest text-xs rounded-2xl hover:bg-black/80 transition-all active:scale-95"
                   >
-                    Enviar outra mensagem
+                    {c.sendAnother}
                   </button>
                 </div>
               </div>
@@ -607,29 +607,29 @@ function Contact() {
                 onSubmit={handleSubmit}
               >
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">Nome</label>
+                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">{c.name}</label>
                   <input
                     type="text"
                     name="name"
                     required
-                    placeholder="Nome"
+                    placeholder={c.name}
                     className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">E-mail</label>
+                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">{c.email}</label>
                   <input
                     type="email"
                     name="email"
                     required
-                    placeholder="E-mail"
+                    placeholder={c.email}
                     className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
                   />
                 </div>
 
                 <div className="space-y-3">
                   <label className="text-xs font-bold uppercase text-gray-500 ml-1">
-                    Como prefere receber nosso contato?
+                    {c.prefer}
                   </label>
                   <div className="flex flex-wrap gap-4">
                     <button
@@ -678,7 +678,7 @@ function Contact() {
 
                 {hasWhatsapp && (
                   <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
-                    <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telefone</label>
+                    <label className="text-xs font-bold uppercase text-gray-500 ml-1">{c.phone}</label>
                     <PhoneInput
                       defaultCountry="br"
                       value={phone}
@@ -697,24 +697,24 @@ function Contact() {
 
                 {hasTelegram && (
                   <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
-                    <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telegram</label>
+                    <label className="text-xs font-bold uppercase text-gray-500 ml-1">{c.telegram}</label>
                     <input
                       type="text"
                       name="telegram"
                       required
-                      placeholder="@seuusuario"
+                      placeholder={c.telegramPlaceholder}
                       className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
                     />
                   </div>
                 )}
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">Mensagem</label>
+                  <label className="text-xs font-bold uppercase text-gray-500 ml-1">{c.message}</label>
                   <textarea
                     name="message"
                     required
                     rows={4}
-                    placeholder="Conte um pouco sobre sua ideia..."
+                    placeholder={c.messagePlaceholder}
                     className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
                   />
                 </div>
@@ -730,16 +730,16 @@ function Contact() {
                   {status === "submitting" ? (
                     <>
                       <span className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                      <span>Enviando...</span>
+                      <span>{c.sending}</span>
                     </>
                   ) : status === "error" ? (
                     <>
-                      <span>Tentar novamente</span>
+                      <span>{c.retry}</span>
                       <Send className="w-5 h-5" />
                     </>
                   ) : (
                     <>
-                      <span>Enviar Mensagem</span>
+                      <span>{c.send}</span>
                       <Send className="w-5 h-5" />
                     </>
                   )}
@@ -755,10 +755,8 @@ function Contact() {
                       <span className="font-black">!</span>
                     </div>
                     <div>
-                      <p className="font-bold text-sm">Não foi possível enviar.</p>
-                      <p className="text-xs text-red-400/80">
-                        Tente novamente ou fale pelo WhatsApp.
-                      </p>
+                      <p className="font-bold text-sm">{c.errorTitle}</p>
+                      <p className="text-xs text-red-400/80">{c.errorDesc}</p>
                     </div>
                   </div>
                 </div>
