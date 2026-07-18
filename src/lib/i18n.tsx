@@ -611,6 +611,28 @@ const I18nContext = createContext<Ctx | null>(null);
 
 const supportedLangs: Lang[] = ["pt", "en", "es", "ar", "de", "ru", "fr", "it"];
 
+function isLang(v: string | null | undefined): v is Lang {
+  return !!v && (supportedLangs as string[]).includes(v);
+}
+
+function getLangFromUrl(): Lang | null {
+  if (typeof window === "undefined") return null;
+  const url = new URL(window.location.href);
+  const q = url.searchParams.get("lang");
+  if (isLang(q)) return q;
+  const seg = url.pathname.split("/").filter(Boolean)[0];
+  if (isLang(seg)) return seg;
+  return null;
+}
+
+function syncUrlLang(l: Lang) {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  if (url.searchParams.get("lang") === l) return;
+  url.searchParams.set("lang", l);
+  window.history.replaceState({}, "", url.toString());
+}
+
 function detectBrowserLang(): Lang {
   if (typeof navigator === "undefined") return "pt";
   const raw = (navigator.language || (navigator as unknown as { browserLanguage?: string }).browserLanguage || "pt").toLowerCase();
@@ -635,14 +657,22 @@ function langToHtmlLang(l: Lang) {
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("pt");
   useEffect(() => {
+    const fromUrl = getLangFromUrl();
     const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
-    if (saved && supportedLangs.includes(saved)) {
-      setLangState(saved);
-    } else {
-      const detected = detectBrowserLang();
-      setLangState(detected);
-      if (typeof window !== "undefined") localStorage.setItem("lang", detected);
-    }
+    const initial: Lang = fromUrl || (isLang(saved) ? saved : detectBrowserLang());
+    setLangState(initial);
+    if (typeof window !== "undefined") localStorage.setItem("lang", initial);
+    syncUrlLang(initial);
+
+    const onPop = () => {
+      const l = getLangFromUrl();
+      if (l) {
+        setLangState(l);
+        localStorage.setItem("lang", l);
+      }
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, []);
   useEffect(() => {
     if (typeof document !== "undefined") {
@@ -653,6 +683,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("lang", l);
+    syncUrlLang(l);
   };
   return (
     <I18nContext.Provider value={{ lang, setLang, t: translations[lang] as Dict }}>
