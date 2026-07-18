@@ -594,6 +594,15 @@ function Contact() {
                 />
               </div>
               <div className="space-y-2">
+                <label className="text-xs font-bold uppercase text-gray-500 ml-1">Telegram</label>
+                <input
+                  type="text"
+                  name="telegram"
+                  placeholder="@seuusuario"
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#4ade80] transition-all"
+                />
+              </div>
+              <div className="space-y-2">
                 <label className="text-xs font-bold uppercase text-gray-500 ml-1">Mensagem</label>
                 <textarea
                   name="message"
