@@ -76,6 +76,17 @@ const langMeta: Record<Lang, { label: string; country: "br" | "us" | "es" | "sa"
   it: { label: "Italiano", country: "it", aria: "Italiano" },
 };
 
+const langNameInPortuguese: Record<Lang, string> = {
+  pt: "Português",
+  en: "Inglês",
+  es: "Espanhol",
+  ar: "Árabe",
+  de: "Alemão",
+  ru: "Russo",
+  fr: "Francês",
+  it: "Italiano",
+};
+
 function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -539,7 +550,7 @@ function Contact() {
                 { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : "Não informado", inline: false },
                 { name: "Telegram", value: hasTelegram ? telegram || "—" : "Não informado", inline: false },
                 { name: "Mensagem", value: message || "—", inline: false },
-                { name: "Idioma", value: lang.toUpperCase(), inline: false },
+                { name: "Idioma", value: langNameInPortuguese[lang], inline: false },
               ],
               timestamp: new Date().toISOString(),
             },
