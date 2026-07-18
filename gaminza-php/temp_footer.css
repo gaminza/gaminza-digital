@@ -1,0 +1,12 @@
+    .blob-1,
+    .blob-2 {
+        display: none;
+        /* Blobs can cause layout shifts on small mobile */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2.8rem;
+    }
+}
