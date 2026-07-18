@@ -543,7 +543,7 @@ function Footer() {
               href="https://t.me/gaminzadigital"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 hover:text-[#0088cc] transition-colors"
+              className="flex items-center gap-2 hover:text-[#2AABEE] transition-colors"
             >
               <FaTelegram className="w-4 h-4" /> Telegram
             </a>
