@@ -11,7 +11,7 @@ import {
   Instagram,
 } from "lucide-react";
 import { FaWhatsapp, FaTelegram } from "react-icons/fa";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import logo from "@/assets/gaminza-logo.png.asset.json";
 import p1 from "@/assets/portfolio/1.webp.asset.json";
 import p2 from "@/assets/portfolio/2.webp.asset.json";
@@ -24,6 +24,15 @@ import pLoovi from "@/assets/portfolio/loovi.png.asset.json";
 import pMari from "@/assets/portfolio/mari-maria-makeup.png.asset.json";
 import pMetodo from "@/assets/portfolio/metodo-ip.png.asset.json";
 import pWoufx from "@/assets/portfolio/woufx.png.asset.json";
+
+function scrollToSection(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const header = document.querySelector("header");
+  const headerHeight = header ? header.offsetHeight + 24 : 100;
+  const top = el.getBoundingClientRect().top + window.scrollY - headerHeight;
+  window.scrollTo({ top, behavior: "smooth" });
+}
 
 const projects = [
   { name: "Pablo Marçal", img: pMetodo.url },
