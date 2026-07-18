@@ -54,14 +54,27 @@ const marqueeItems = [
 function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 100);
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      setScrolled(currentY > 100);
+      if (currentY > lastScrollY && currentY > 100) {
+        setVisible(false);
+      } else {
+        setVisible(true);
+      }
+      setLastScrollY(currentY);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [lastScrollY]);
+
   return (
-    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? "header-scrolled" : ""}`}>
+    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? "header-scrolled" : ""} ${visible ? "translate-y-0" : "-translate-y-full"}`}>
       <nav className={`header-pill glass transition-all duration-300 ${scrolled ? "mt-4" : "mt-6 md:mt-10"}`}>
         <a href="#home" className="flex items-center gap-3 group">
           <img
