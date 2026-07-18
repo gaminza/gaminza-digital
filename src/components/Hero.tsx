@@ -376,17 +376,18 @@ function Marquee() {
 }
 
 function Portfolio() {
+  const { t } = useI18n();
   return (
     <section id="portfolio" className="py-20 md:py-32 bg-[#080808]">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div>
             <h2 className="text-[#4ade80] font-bold uppercase tracking-widest text-sm mb-4">
-              Portfólio
+              {t.portfolio.kicker}
             </h2>
             <h3 className="text-4xl md:text-6xl font-bold">
-              Projetos que <br />
-              <span className="text-gradient">Impactam</span>
+              {t.portfolio.title1} <br />
+              <span className="text-gradient">{t.portfolio.title2}</span>
             </h3>
           </div>
         </div>
