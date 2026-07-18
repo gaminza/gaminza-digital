@@ -11,7 +11,7 @@ import {
   Instagram,
 } from "lucide-react";
 import { FaWhatsapp, FaTelegram } from "react-icons/fa";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import logo from "@/assets/gaminza-logo.png.asset.json";
 import p1 from "@/assets/portfolio/1.webp.asset.json";
 import p2 from "@/assets/portfolio/2.webp.asset.json";
@@ -24,6 +24,15 @@ import pLoovi from "@/assets/portfolio/loovi.png.asset.json";
 import pMari from "@/assets/portfolio/mari-maria-makeup.png.asset.json";
 import pMetodo from "@/assets/portfolio/metodo-ip.png.asset.json";
 import pWoufx from "@/assets/portfolio/woufx.png.asset.json";
+
+function scrollToSection(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const header = document.querySelector("header");
+  const headerHeight = header ? header.offsetHeight + 24 : 100;
+  const top = el.getBoundingClientRect().top + window.scrollY - headerHeight;
+  window.scrollTo({ top, behavior: "smooth" });
+}
 
 const projects = [
   { name: "Pablo Marçal", img: pMetodo.url },
@@ -51,10 +60,22 @@ const marqueeItems = [
   "Next-Gen Web",
 ];
 
+const navLinks = [
+  { id: "services", label: "Serviços" },
+  { id: "portfolio", label: "Portfólio" },
+  { id: "contact", label: "Contato" },
+];
+
 function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [active, setActive] = useState("home");
+
+  const handleNavClick = (id: string) => {
+    setOpen(false);
+    scrollToSection(id);
+  };
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -74,17 +95,31 @@ function Nav() {
           }
           lastY = currentY;
         }
+
+        const sections = ["home", "services", "portfolio", "process", "contact"];
+        const header = document.querySelector("header");
+        const offset = header ? header.offsetHeight + 40 : 120;
+        let current = "home";
+        for (const id of sections) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= offset) {
+            current = id;
+          }
+        }
+        setActive(current);
+
         ticking = false;
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? "header-scrolled" : ""} ${visible ? "translate-y-0" : "-translate-y-full"}`}>
       <nav className={`header-pill glass transition-all duration-300 ${scrolled ? "mt-4" : "mt-6 md:mt-10"}`}>
-        <a href="#home" className="flex items-center gap-3 group">
+        <a href="#home" onClick={(e) => { e.preventDefault(); handleNavClick("home"); }} className="flex items-center gap-3 group">
           <img
             src={logo.url}
             alt="Gaminza"
@@ -95,14 +130,23 @@ function Nav() {
           </span>
         </a>
         <div className="hidden md:flex gap-10 items-center text-xs font-bold uppercase tracking-widest text-gray-400">
-          <a href="#services" className="hover:text-[#4ade80] transition-colors">Serviços</a>
-          <a href="#portfolio" className="hover:text-[#4ade80] transition-colors">Portfólio</a>
-          <a href="#contact" className="hover:text-[#4ade80] transition-colors">Contato</a>
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={(e) => { e.preventDefault(); handleNavClick(link.id); }}
+              className={`nav-link relative transition-colors ${active === link.id ? "text-[#4ade80]" : "hover:text-[#4ade80]"}`}
+            >
+              {link.label}
+              <span className={`absolute -bottom-1 left-0 h-0.5 bg-[#4ade80] transition-all duration-300 ${active === link.id ? "w-full" : "w-0"}`} />
+            </a>
+          ))}
         </div>
         <div className="flex items-center gap-4">
           <a
             href="#contact"
-            className="hidden sm:block px-6 py-2 bg-white text-black text-xs font-black rounded-full uppercase transition-all hover:bg-[#4ade80]"
+            onClick={(e) => { e.preventDefault(); handleNavClick("contact"); }}
+            className="hidden sm:block px-6 py-2 bg-white text-black text-xs font-black rounded-full uppercase transition-all hover:bg-[#4ade80] hover:scale-105 active:scale-95"
           >
             Iniciar Projeto
           </a>
@@ -113,9 +157,16 @@ function Nav() {
       </nav>
       {open && (
         <div className="absolute top-full left-0 w-full glass mt-2 p-6 flex flex-col gap-4 text-center font-bold uppercase tracking-widest text-sm z-40">
-          <a href="#services" onClick={() => setOpen(false)}>Serviços</a>
-          <a href="#portfolio" onClick={() => setOpen(false)}>Portfólio</a>
-          <a href="#contact" onClick={() => setOpen(false)}>Contato</a>
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={(e) => { e.preventDefault(); handleNavClick(link.id); }}
+              className={`transition-colors ${active === link.id ? "text-[#4ade80]" : ""}`}
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       )}
     </header>
@@ -144,13 +195,18 @@ function HeroSection() {
               <span className="text-outline">Próximo Nível.</span>
             </h1>
             <div className="flex flex-wrap gap-4 mt-10">
-              <a href="#contact" className="btn-premium">
+              <a
+                href="#contact"
+                onClick={(e) => { e.preventDefault(); scrollToSection("contact"); }}
+                className="btn-premium active:scale-95"
+              >
                 <span>Iniciar Projeto</span>
                 <ArrowRight className="w-5 h-5" />
               </a>
               <a
                 href="#portfolio"
-                className="px-8 py-4 glass rounded-2xl font-bold hover:bg-white/5 transition-all flex items-center gap-2 group"
+                onClick={(e) => { e.preventDefault(); scrollToSection("portfolio"); }}
+                className="px-8 py-4 glass rounded-2xl font-bold hover:bg-white/5 transition-all flex items-center gap-2 group active:scale-95"
               >
                 Ver Portfólio
                 <ExternalLink className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
@@ -512,7 +568,7 @@ function Footer() {
     <footer className="py-20 border-t border-white/5">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-12">
-          <a href="#home" className="flex items-center gap-3 group">
+          <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection("home"); }} className="flex items-center gap-3 group">
             <img
               src={logo.url}
               alt="Gaminza"
