@@ -561,7 +561,7 @@ function Contact() {
                 { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : "Não informado", inline: false },
                 { name: "Telegram", value: hasTelegram ? telegram || "—" : "Não informado", inline: false },
                 { name: "Mensagem", value: message || "—", inline: false },
-                { name: "Idioma", value: langNameInPortuguese[lang], inline: false },
+                { name: "Idioma", value: `${langFlagEmoji[lang]} ${langNameInPortuguese[lang]}`, inline: false },
               ],
               timestamp: new Date().toISOString(),
             },
