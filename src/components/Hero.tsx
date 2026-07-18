@@ -9,8 +9,8 @@ import {
   Send,
   Menu,
   Instagram,
-  MessageCircle,
 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import logo from "@/assets/gaminza-logo.png.asset.json";
 import p1 from "@/assets/portfolio/1.webp.asset.json";
@@ -420,8 +420,8 @@ function Contact() {
                 rel="noreferrer"
                 className="flex items-center p-4 glass rounded-3xl hover:border-green-500/50 hover:bg-white/5 transition-all group hover:-translate-y-2 duration-300"
               >
-                <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-green-500 shrink-0 mr-5 group-hover:bg-green-500/20 transition-all">
-                  <MessageCircle className="w-6 h-6" />
+                <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-[#25D366] shrink-0 mr-5 group-hover:bg-[#25D366]/20 transition-all">
+                  <FaWhatsapp className="w-6 h-6" />
                 </div>
                 <div>
                   <p className="text-gray-500 text-xs font-bold uppercase tracking-widest leading-none mb-1">
@@ -537,7 +537,7 @@ function Footer() {
               rel="noreferrer"
               className="flex items-center gap-2 hover:text-white transition-colors"
             >
-              <MessageCircle className="w-4 h-4" /> WhatsApp
+              <FaWhatsapp className="w-4 h-4" /> WhatsApp
             </a>
             <a
               href="https://t.me/gaminzadigital"
