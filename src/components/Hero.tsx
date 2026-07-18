@@ -108,7 +108,7 @@ function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => voi
         />
       </button>
       {open && (
-        <div className="absolute top-full right-0 mt-2 min-w-[10rem] rounded-2xl glass border border-white/10 p-2 flex flex-col gap-1 z-50 shadow-2xl">
+        <div className="absolute top-full right-0 mt-2 min-w-[18rem] rounded-2xl glass border border-white/10 p-2 grid grid-cols-2 gap-2 z-50 shadow-2xl">
           {(Object.keys(langMeta) as Lang[]).map((l) => (
             <button
               key={l}
@@ -117,15 +117,15 @@ function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => voi
                 setLang(l);
                 setOpen(false);
               }}
-              className={`flex items-center gap-3 w-full px-3 py-2 rounded-xl text-left text-xs font-black uppercase tracking-wider transition-colors ${
+              className={`flex items-center gap-2 w-full px-2.5 py-2 rounded-xl text-left text-[11px] font-black uppercase tracking-wider transition-colors ${
                 lang === l
                   ? "bg-[#4ade80] text-black"
                   : "text-white hover:bg-white/10"
               }`}
               aria-label={langMeta[l].aria}
             >
-              <FlagIcon country={langMeta[l].country} className="w-5 h-4 rounded-sm" aria-hidden />
-              <span>{langMeta[l].label}</span>
+              <FlagIcon country={langMeta[l].country} className="w-5 h-4 rounded-sm shrink-0" aria-hidden />
+              <span className="truncate">{langMeta[l].label}</span>
             </button>
           ))}
         </div>
