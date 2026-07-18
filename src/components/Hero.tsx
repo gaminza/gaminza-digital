@@ -568,7 +568,7 @@ function Footer() {
     <footer className="py-20 border-t border-white/5">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-12">
-          <a href="#home" className="flex items-center gap-3 group">
+          <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection("home"); }} className="flex items-center gap-3 group">
             <img
               src={logo.url}
               alt="Gaminza"
