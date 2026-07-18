@@ -483,10 +483,8 @@ function Contact() {
       setPhone("");
       setHasWhatsapp(false);
       setHasTelegram(false);
-      setTimeout(() => setStatus("idle"), 5000);
     } catch {
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 5000);
     }
   };
 
