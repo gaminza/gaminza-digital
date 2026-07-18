@@ -679,13 +679,22 @@ function Contact() {
               </div>
               <button
                 type="submit"
-                disabled={status === "submitting"}
-                className="w-full py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl hover:bg-[#4ade80] transition-all flex justify-center items-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
+                disabled={status === "submitting" || status === "success"}
+                className={`w-full py-5 font-black uppercase tracking-widest rounded-2xl transition-all flex justify-center items-center gap-3 disabled:cursor-not-allowed ${
+                  status === "success"
+                    ? "bg-[#4ade80] text-black"
+                    : "bg-white text-black hover:bg-[#4ade80]"
+                }`}
               >
                 {status === "submitting" ? (
                   <>
                     <span className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin" />
                     <span>Enviando...</span>
+                  </>
+                ) : status === "success" ? (
+                  <>
+                    <span>Mensagem enviada!</span>
+                    <Check className="w-5 h-5" />
                   </>
                 ) : (
                   <>
@@ -694,24 +703,6 @@ function Contact() {
                   </>
                 )}
               </button>
-
-              <div
-                className={`overflow-hidden transition-all duration-500 ${
-                  status === "success" ? "max-h-24 opacity-100 mt-2" : "max-h-0 opacity-0"
-                }`}
-              >
-                <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-[#4ade80]/10 border border-[#4ade80]/30 text-[#4ade80]">
-                  <div className="w-8 h-8 rounded-full bg-[#4ade80]/20 flex items-center justify-center shrink-0">
-                    <Check className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-sm">Mensagem enviada!</p>
-                    <p className="text-xs text-[#4ade80]/80">
-                      Entraremos em contato em breve.
-                    </p>
-                  </div>
-                </div>
-              </div>
 
               <div
                 className={`overflow-hidden transition-all duration-500 ${
