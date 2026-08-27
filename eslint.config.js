@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import eslintPluginPrettier from "eslint-plugin-prettier/recommended";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
+import nextPlugin from "@next/eslint-plugin-next";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
@@ -18,9 +19,13 @@ export default tseslint.config(
     },
     plugins: {
       "react-hooks": reactHooks,
+      "@next/next": nextPlugin,
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      ...nextPlugin.configs.recommended.rules,
+      ...nextPlugin.configs["core-web-vitals"].rules,
+      "@next/next/no-img-element": "off",
       "prettier/prettier": ["error", { endOfLine: "auto" }],
       "@typescript-eslint/no-unused-vars": "off",
     },
