@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   description:
     "Agência Gaminza — Criamos Websites, Landing Pages, E-commerces e Web Plataformas de alta performance com design premium e foco em conversão.",
   icons: {
-    icon: "/favicon.ico",
-    apple: "/media/gaminza-logo.png",
+    icon: [{ url: "/favicon.ico" }, { url: "/favicon.png", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png" }],
   },
 };
 

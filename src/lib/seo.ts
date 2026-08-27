@@ -211,8 +211,8 @@ export function getMetadataForLang(lang: Lang): Metadata {
     },
     category: "technology",
     icons: {
-      icon: "/favicon.ico",
-      apple: "/media/gaminza-logo.png",
+      icon: [{ url: "/favicon.ico" }, { url: "/favicon.png", type: "image/png" }],
+      apple: [{ url: "/apple-touch-icon.png" }],
     },
   };
 }
