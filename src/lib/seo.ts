@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { Lang } from "@/lib/i18n";
 
 export const SITE_URL = "https://gaminza.com";
@@ -5,7 +6,7 @@ export const OG_IMAGE_URL = `${SITE_URL}/media/gaminza-logo.png`;
 
 export const ALL_LANGS: Lang[] = ["pt", "en", "es", "ar", "de", "ru", "fr", "it"];
 
-const META: Record<Lang, { title: string; description: string; ogLocale: string }> = {
+export const META: Record<Lang, { title: string; description: string; ogLocale: string }> = {
   pt: {
     title: "Gaminza | Desenvolvimento de Sites e Landing Pages de Elite",
     description:
@@ -56,42 +57,58 @@ const META: Record<Lang, { title: string; description: string; ogLocale: string 
   },
 };
 
-function pathForLangSeo(l: Lang): string {
+export function pathForLangSeo(l: Lang): string {
   return l === "pt" ? "/" : `/${l}`;
 }
 
-function hrefLangFor(l: Lang): string {
+export function hrefLangFor(l: Lang): string {
   return l === "pt" ? "pt-BR" : l;
 }
 
-export function headForLang(lang: Lang) {
-  const m = META[lang];
+export function getMetadataForLang(lang: Lang): Metadata {
+  const m = META[lang] || META.pt;
   const url = `${SITE_URL}${pathForLangSeo(lang)}`;
+
+  const alternateLanguages: Record<string, string> = {};
+  for (const l of ALL_LANGS) {
+    alternateLanguages[hrefLangFor(l)] = `${SITE_URL}${pathForLangSeo(l)}`;
+  }
+  alternateLanguages["x-default"] = `${SITE_URL}/`;
+
   return {
-    meta: [
-      { title: m.title },
-      { name: "description", content: m.description },
-      { property: "og:title", content: m.title },
-      { property: "og:description", content: m.description },
-      { property: "og:url", content: url },
-      { property: "og:locale", content: m.ogLocale },
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Gaminza" },
-      { property: "og:image", content: OG_IMAGE_URL },
-      { property: "og:image:alt", content: "Gaminza" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: m.title },
-      { name: "twitter:description", content: m.description },
-      { name: "twitter:image", content: OG_IMAGE_URL },
-    ],
-    links: [
-      { rel: "canonical", href: url },
-      ...ALL_LANGS.map((l) => ({
-        rel: "alternate",
-        hrefLang: hrefLangFor(l),
-        href: `${SITE_URL}${pathForLangSeo(l)}`,
-      })),
-      { rel: "alternate", hrefLang: "x-default", href: `${SITE_URL}/` },
-    ],
+    title: m.title,
+    description: m.description,
+    authors: [{ name: "Gaminza" }],
+    metadataBase: new URL(SITE_URL),
+    alternates: {
+      canonical: url,
+      languages: alternateLanguages,
+    },
+    openGraph: {
+      title: m.title,
+      description: m.description,
+      url,
+      locale: m.ogLocale,
+      type: "website",
+      siteName: "Gaminza",
+      images: [
+        {
+          url: OG_IMAGE_URL,
+          alt: "Gaminza",
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: m.title,
+      description: m.description,
+      images: [OG_IMAGE_URL],
+      site: "@gaminzadigital",
+    },
+    icons: {
+      icon: "/favicon.ico",
+    },
   };
 }

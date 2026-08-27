@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { Outfit } from "next/font/google";
+import { Providers } from "@/components/Providers";
+import "./globals.css";
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["300", "400", "600", "700", "800", "900"],
+  display: "swap",
+  variable: "--font-outfit",
+});
+
+export const metadata: Metadata = {
+  title: "Gaminza | Desenvolvimento de Sites e Landing Pages de Elite",
+  description:
+    "Agência Gaminza — Criamos Websites, Landing Pages, E-commerces e Web Plataformas de alta performance com design premium e foco em conversão.",
+  icons: {
+    icon: "/favicon.ico",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="pt-BR" suppressHydrationWarning className={outfit.variable}>
+      <body className={outfit.className}>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}

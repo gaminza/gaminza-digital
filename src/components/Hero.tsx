@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowRight,
   ExternalLink,
@@ -64,7 +66,10 @@ const marqueeItems = [
   "Next-Gen Web",
 ];
 
-const langMeta: Record<Lang, { label: string; country: "br" | "us" | "es" | "sa" | "de" | "ru" | "fr" | "it"; aria: string }> = {
+const langMeta: Record<
+  Lang,
+  { label: string; country: "br" | "us" | "es" | "sa" | "de" | "ru" | "fr" | "it"; aria: string }
+> = {
   pt: { label: "Português", country: "br", aria: "Português" },
   en: { label: "English", country: "us", aria: "English" },
   es: { label: "Español", country: "es", aria: "Español" },
@@ -117,13 +122,15 @@ function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => voi
                 setOpen(false);
               }}
               className={`flex items-center gap-2 w-full px-2.5 py-2 rounded-xl text-left text-[11px] font-black uppercase tracking-wider transition-colors ${
-                lang === l
-                  ? "bg-[#4ade80] text-black"
-                  : "text-white hover:bg-white/10"
+                lang === l ? "bg-[#4ade80] text-black" : "text-white hover:bg-white/10"
               }`}
               aria-label={langMeta[l].aria}
             >
-              <FlagIcon country={langMeta[l].country} className="w-5 h-4 rounded-sm shrink-0" aria-hidden />
+              <FlagIcon
+                country={langMeta[l].country}
+                className="w-5 h-4 rounded-sm shrink-0"
+                aria-hidden
+              />
               <span className="truncate">{langMeta[l].label}</span>
             </button>
           ))}
@@ -190,9 +197,20 @@ function Nav() {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? "header-scrolled" : ""} ${visible ? "translate-y-0" : "-translate-y-full"}`}>
-      <nav className={`header-pill glass transition-all duration-300 ${scrolled ? "mt-4" : "mt-6 md:mt-10"}`}>
-        <a href="#home" onClick={(e) => { e.preventDefault(); handleNavClick("home"); }} className="flex items-center gap-3 group">
+    <header
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? "header-scrolled" : ""} ${visible ? "translate-y-0" : "-translate-y-full"}`}
+    >
+      <nav
+        className={`header-pill glass transition-all duration-300 ${scrolled ? "mt-4" : "mt-6 md:mt-10"}`}
+      >
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick("home");
+          }}
+          className="flex items-center gap-3 group"
+        >
           <img
             src={logo.url}
             alt="Gaminza"
@@ -207,11 +225,16 @@ function Nav() {
             <a
               key={link.id}
               href={`#${link.id}`}
-              onClick={(e) => { e.preventDefault(); handleNavClick(link.id); }}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(link.id);
+              }}
               className={`nav-link relative transition-colors ${active === link.id ? "text-[#4ade80]" : "hover:text-[#4ade80]"}`}
             >
               {link.label}
-              <span className={`absolute -bottom-1 left-0 h-0.5 bg-[#4ade80] transition-all duration-300 ${active === link.id ? "w-full" : "w-0"}`} />
+              <span
+                className={`absolute -bottom-1 left-0 h-0.5 bg-[#4ade80] transition-all duration-300 ${active === link.id ? "w-full" : "w-0"}`}
+              />
             </a>
           ))}
         </div>
@@ -219,7 +242,10 @@ function Nav() {
           <LangSwitcher lang={lang} setLang={setLang} />
           <a
             href="#contact"
-            onClick={(e) => { e.preventDefault(); handleNavClick("contact"); }}
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("contact");
+            }}
             className="hidden sm:block px-6 py-2 bg-white text-black text-xs font-black rounded-full uppercase transition-all hover:bg-[#4ade80] hover:scale-105 active:scale-95"
           >
             {t.nav.start}
@@ -235,7 +261,10 @@ function Nav() {
             <a
               key={link.id}
               href={`#${link.id}`}
-              onClick={(e) => { e.preventDefault(); handleNavClick(link.id); }}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(link.id);
+              }}
               className={`transition-colors ${active === link.id ? "text-[#4ade80]" : ""}`}
             >
               {link.label}
@@ -253,7 +282,10 @@ function Nav() {
 function HeroSection() {
   const { t } = useI18n();
   return (
-    <section id="home" className="min-h-screen flex items-center pt-24 pb-12 relative overflow-hidden">
+    <section
+      id="home"
+      className="min-h-screen flex items-center pt-24 pb-12 relative overflow-hidden"
+    >
       <div className="glass-wave animate-wave">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-[#4ade80]/30 blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-[#a855f7]/30 blur-3xl" />
@@ -275,7 +307,10 @@ function HeroSection() {
             <div className="flex flex-wrap gap-4 mt-10">
               <a
                 href="#contact"
-                onClick={(e) => { e.preventDefault(); scrollToSection("contact"); }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("contact");
+                }}
                 className="btn-premium active:scale-95"
               >
                 <span>{t.hero.cta}</span>
@@ -283,7 +318,10 @@ function HeroSection() {
               </a>
               <a
                 href="#portfolio"
-                onClick={(e) => { e.preventDefault(); scrollToSection("portfolio"); }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("portfolio");
+                }}
                 className="px-8 py-4 glass rounded-2xl font-bold hover:bg-white/5 transition-all flex items-center gap-2 group active:scale-95"
               >
                 {t.hero.portfolio}
@@ -368,9 +406,7 @@ function Services() {
               <span className="text-gradient">{s.title2}</span>
             </h3>
           </div>
-          <p className="text-gray-500 md:w-1/3 mb-4">
-            {s.desc}
-          </p>
+          <p className="text-gray-500 md:w-1/3 mb-4">{s.desc}</p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           <ServiceCard
@@ -502,7 +538,6 @@ function Process() {
   );
 }
 
-
 function Contact() {
   const { t } = useI18n();
   const c = t.contact;
@@ -518,9 +553,7 @@ function Contact() {
               {c.title1} <br />
               <span className="text-gradient">{c.title2}</span>
             </h2>
-            <p className="text-gray-500 text-base mb-10 max-w-md">
-              {c.desc}
-            </p>
+            <p className="text-gray-500 text-base mb-10 max-w-md">{c.desc}</p>
             <div className="space-y-5">
               <a
                 href="https://www.instagram.com/gaminzadigital"
@@ -625,12 +658,15 @@ function Footer() {
     <footer className="py-20 border-t border-white/5">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-12">
-          <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection("home"); }} className="flex items-center gap-3">
-            <img
-              src={logo.url}
-              alt="Gaminza"
-              className="h-8 w-auto transition-all"
-            />
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("home");
+            }}
+            className="flex items-center gap-3"
+          >
+            <img src={logo.url} alt="Gaminza" className="h-8 w-auto transition-all" />
             <span className="text-xl font-black tracking-tighter uppercase transition-all">
               Gaminza
             </span>
@@ -673,7 +709,10 @@ function Footer() {
 export function Hero() {
   return (
     <div className="text-white min-h-screen relative">
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" style={{ background: "#050505" }}>
+      <div
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+        style={{ background: "#050505" }}
+      >
         <div className="bg-grid" />
         <div className="blob blob-1 animate-pulse-slow" />
         <div className="blob blob-2 animate-pulse-slow" style={{ animationDelay: "3s" }} />
@@ -681,12 +720,12 @@ export function Hero() {
       <div className="relative z-10">
         <Nav />
         <main>
-        <HeroSection />
-        <Services />
-        <Marquee />
-        <Portfolio />
-        <Process />
-        <Contact />
+          <HeroSection />
+          <Services />
+          <Marquee />
+          <Portfolio />
+          <Process />
+          <Contact />
         </main>
         <Footer />
         <ContactPopup />

@@ -6,10 +6,7 @@ export function BrazilFlag(props: SVGProps<SVGSVGElement>) {
       <rect width="32" height="24" rx="3" fill="#009C3B" />
       <path d="M16 3L29 12L16 21L3 12L16 3Z" fill="#FFDF00" />
       <circle cx="16" cy="12" r="6" fill="#002776" />
-      <path
-        d="M10.5 12C12.5 14.5 19.5 14.5 21.5 12C19.5 9.5 12.5 9.5 10.5 12Z"
-        fill="#FFFFFF"
-      />
+      <path d="M10.5 12C12.5 14.5 19.5 14.5 21.5 12C19.5 9.5 12.5 9.5 10.5 12Z" fill="#FFFFFF" />
     </svg>
   );
 }
@@ -31,7 +28,7 @@ export function UsaFlag(props: SVGProps<SVGSVGElement>) {
             r="0.55"
             fill="#FFFFFF"
           />
-        ))
+        )),
       )}
     </svg>
   );
@@ -52,14 +49,7 @@ export function SaudiFlag(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
       <rect width="32" height="24" rx="3" fill="#006C35" />
-      <text
-        x="16"
-        y="13"
-        textAnchor="middle"
-        fontSize="5"
-        fill="#FFFFFF"
-        fontFamily="serif"
-      >
+      <text x="16" y="13" textAnchor="middle" fontSize="5" fill="#FFFFFF" fontFamily="serif">
         ﷲ
       </text>
       <rect x="6" y="16" width="20" height="1" fill="#FFFFFF" />
@@ -108,7 +98,13 @@ export function ItalyFlag(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function FlagIcon({ country, className }: { country: "br" | "us" | "es" | "sa" | "de" | "ru" | "fr" | "it"; className?: string }) {
+export function FlagIcon({
+  country,
+  className,
+}: {
+  country: "br" | "us" | "es" | "sa" | "de" | "ru" | "fr" | "it";
+  className?: string;
+}) {
   if (country === "br") return <BrazilFlag className={className} />;
   if (country === "es") return <SpainFlag className={className} />;
   if (country === "sa") return <SaudiFlag className={className} />;

@@ -1,3 +1,5 @@
+"use client";
+
 import { Check, Send } from "lucide-react";
 import { FaWhatsapp, FaTelegram } from "react-icons/fa";
 import { PhoneInput } from "react-international-phone";
@@ -49,7 +51,8 @@ export function ContactForm({ compact = false, onSuccess }: ContactFormProps) {
     const telegram = hasTelegram ? String(data.get("telegram") ?? "") : "";
     const message = String(data.get("message") ?? "");
 
-    const webhook = "https://discord.com/api/webhooks/1473937534311600208/x9mYzeJQ7AAqTqaGYXECaCT6hOgKIzy0JSswec1eQ7j0QACSHg4BZZrxCv_P-xItkZlX";
+    const webhook =
+      "https://discord.com/api/webhooks/1473937534311600208/x9mYzeJQ7AAqTqaGYXECaCT6hOgKIzy0JSswec1eQ7j0QACSHg4BZZrxCv_P-xItkZlX";
 
     setStatus("submitting");
     try {
@@ -64,10 +67,22 @@ export function ContactForm({ compact = false, onSuccess }: ContactFormProps) {
               fields: [
                 { name: "Nome", value: name || "—", inline: false },
                 { name: "E-mail", value: email || "—", inline: false },
-                { name: "WhatsApp", value: hasWhatsapp ? phone || "—" : "Não informado", inline: false },
-                { name: "Telegram", value: hasTelegram ? telegram || "—" : "Não informado", inline: false },
+                {
+                  name: "WhatsApp",
+                  value: hasWhatsapp ? phone || "—" : "Não informado",
+                  inline: false,
+                },
+                {
+                  name: "Telegram",
+                  value: hasTelegram ? telegram || "—" : "Não informado",
+                  inline: false,
+                },
                 { name: "Mensagem", value: message || "—", inline: false },
-                { name: "Idioma", value: `${langFlagEmoji[lang]} ${langNameInPortuguese[lang]}`, inline: false },
+                {
+                  name: "Idioma",
+                  value: `${langFlagEmoji[lang]} ${langNameInPortuguese[lang]}`,
+                  inline: false,
+                },
               ],
               timestamp: new Date().toISOString(),
             },
@@ -95,12 +110,8 @@ export function ContactForm({ compact = false, onSuccess }: ContactFormProps) {
         <div className="w-20 h-20 mx-auto mb-8 rounded-full bg-black/10 flex items-center justify-center">
           <Check className="w-10 h-10 text-black" />
         </div>
-        <h3 className="text-3xl md:text-4xl font-black mb-4 text-black">
-          {c.successTitle}
-        </h3>
-        <p className="text-black/70 max-w-sm mx-auto mb-10">
-          {c.successDesc}
-        </p>
+        <h3 className="text-3xl md:text-4xl font-black mb-4 text-black">{c.successTitle}</h3>
+        <p className="text-black/70 max-w-sm mx-auto mb-10">{c.successDesc}</p>
         <div className="flex justify-center">
           <button
             type="button"
@@ -134,23 +145,11 @@ export function ContactForm({ compact = false, onSuccess }: ContactFormProps) {
     >
       <div className="space-y-2">
         <label className={labelClass}>{c.name}</label>
-        <input
-          type="text"
-          name="name"
-          required
-          placeholder={c.name}
-          className={inputClass}
-        />
+        <input type="text" name="name" required placeholder={c.name} className={inputClass} />
       </div>
       <div className="space-y-2">
         <label className={labelClass}>{c.email}</label>
-        <input
-          type="email"
-          name="email"
-          required
-          placeholder={c.email}
-          className={inputClass}
-        />
+        <input type="email" name="email" required placeholder={c.email} className={inputClass} />
       </div>
 
       <div className="space-y-3">

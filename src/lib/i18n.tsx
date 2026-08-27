@@ -1,11 +1,25 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { useNavigate, useRouterState } from "@tanstack/react-router";
+"use client";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useTransition,
+  type ReactNode,
+} from "react";
+import { useRouter, usePathname } from "next/navigation";
 
 export type Lang = "pt" | "en" | "es" | "ar" | "de" | "ru" | "fr" | "it";
 
 export const translations = {
   pt: {
-    nav: { services: "Serviços", portfolio: "Portfólio", contact: "Contato", start: "Iniciar Projeto" },
+    nav: {
+      services: "Serviços",
+      portfolio: "Portfólio",
+      contact: "Contato",
+      start: "Iniciar Projeto",
+    },
     hero: {
       badge: "Development Studio",
       title1: "Design que",
@@ -49,9 +63,18 @@ export const translations = {
       title1: "O Processo",
       title2: "Gaminza",
       steps: [
-        { title: "Estratégia & UX", desc: "Analisamos seu mercado e desenhamos a jornada ideal para o seu usuário." },
-        { title: "Design de Elite", desc: "Criamos interfaces exclusivas com foco em estética premium e conversão." },
-        { title: "Desenvolvimento", desc: "Transformamos o design em código performático, seguro e pronto para escalar seu negócio." },
+        {
+          title: "Estratégia & UX",
+          desc: "Analisamos seu mercado e desenhamos a jornada ideal para o seu usuário.",
+        },
+        {
+          title: "Design de Elite",
+          desc: "Criamos interfaces exclusivas com foco em estética premium e conversão.",
+        },
+        {
+          title: "Desenvolvimento",
+          desc: "Transformamos o design em código performático, seguro e pronto para escalar seu negócio.",
+        },
       ],
     },
     contact: {
@@ -73,15 +96,25 @@ export const translations = {
       errorTitle: "Não foi possível enviar.",
       errorDesc: "Tente novamente ou fale pelo WhatsApp.",
       successTitle: "Mensagem enviada!",
-      successDesc: "Entraremos em contato em breve. Enquanto isso, sinta-se à vontade para falar direto pelo WhatsApp.",
+      successDesc:
+        "Entraremos em contato em breve. Enquanto isso, sinta-se à vontade para falar direto pelo WhatsApp.",
       sendAnother: "Enviar outra mensagem",
       notInformed: "Não informado",
     },
     footer: { rights: "Todos os direitos reservados." },
-    popup: { title: "Vamos construir algo épico?", subtitle: "Preencha o formulário abaixo e entraremos em contato.", close: "Fechar" },
+    popup: {
+      title: "Vamos construir algo épico?",
+      subtitle: "Preencha o formulário abaixo e entraremos em contato.",
+      close: "Fechar",
+    },
   },
   en: {
-    nav: { services: "Services", portfolio: "Portfolio", contact: "Contact", start: "Start Project" },
+    nav: {
+      services: "Services",
+      portfolio: "Portfolio",
+      contact: "Contact",
+      start: "Start Project",
+    },
     hero: {
       badge: "Development Studio",
       title1: "Design that",
@@ -125,9 +158,18 @@ export const translations = {
       title1: "The",
       title2: "Gaminza Process",
       steps: [
-        { title: "Strategy & UX", desc: "We analyze your market and design the ideal journey for your user." },
-        { title: "Elite Design", desc: "We create exclusive interfaces focused on premium aesthetics and conversion." },
-        { title: "Development", desc: "We turn the design into performant, secure code ready to scale your business." },
+        {
+          title: "Strategy & UX",
+          desc: "We analyze your market and design the ideal journey for your user.",
+        },
+        {
+          title: "Elite Design",
+          desc: "We create exclusive interfaces focused on premium aesthetics and conversion.",
+        },
+        {
+          title: "Development",
+          desc: "We turn the design into performant, secure code ready to scale your business.",
+        },
       ],
     },
     contact: {
@@ -149,15 +191,25 @@ export const translations = {
       errorTitle: "Couldn't send.",
       errorDesc: "Try again or reach us on WhatsApp.",
       successTitle: "Message sent!",
-      successDesc: "We'll get back to you shortly. Meanwhile, feel free to reach us directly on WhatsApp.",
+      successDesc:
+        "We'll get back to you shortly. Meanwhile, feel free to reach us directly on WhatsApp.",
       sendAnother: "Send another message",
       notInformed: "Not provided",
     },
     footer: { rights: "All rights reserved." },
-    popup: { title: "Let's build something epic?", subtitle: "Fill out the form below and we'll get in touch.", close: "Close" },
+    popup: {
+      title: "Let's build something epic?",
+      subtitle: "Fill out the form below and we'll get in touch.",
+      close: "Close",
+    },
   },
   es: {
-    nav: { services: "Servicios", portfolio: "Portafolio", contact: "Contacto", start: "Iniciar Proyecto" },
+    nav: {
+      services: "Servicios",
+      portfolio: "Portafolio",
+      contact: "Contacto",
+      start: "Iniciar Proyecto",
+    },
     hero: {
       badge: "Development Studio",
       title1: "Diseño que",
@@ -201,9 +253,18 @@ export const translations = {
       title1: "El Proceso",
       title2: "Gaminza",
       steps: [
-        { title: "Estrategia & UX", desc: "Analizamos tu mercado y diseñamos el recorrido ideal para tu usuario." },
-        { title: "Diseño de Elite", desc: "Creamos interfaces exclusivas enfocadas en estética premium y conversión." },
-        { title: "Desarrollo", desc: "Convertimos el diseño en código performático, seguro y listo para escalar tu negocio." },
+        {
+          title: "Estrategia & UX",
+          desc: "Analizamos tu mercado y diseñamos el recorrido ideal para tu usuario.",
+        },
+        {
+          title: "Diseño de Elite",
+          desc: "Creamos interfaces exclusivas enfocadas en estética premium y conversión.",
+        },
+        {
+          title: "Desarrollo",
+          desc: "Convertimos el diseño en código performático, seguro y listo para escalar tu negocio.",
+        },
       ],
     },
     contact: {
@@ -225,12 +286,17 @@ export const translations = {
       errorTitle: "No se pudo enviar.",
       errorDesc: "Intenta de nuevo o escríbenos por WhatsApp.",
       successTitle: "¡Mensaje enviado!",
-      successDesc: "Nos pondremos en contacto contigo pronto. Mientras tanto, no dudes en escribirnos por WhatsApp.",
+      successDesc:
+        "Nos pondremos en contacto contigo pronto. Mientras tanto, no dudes en escribirnos por WhatsApp.",
       sendAnother: "Enviar otro mensaje",
       notInformed: "No informado",
     },
     footer: { rights: "Todos los derechos reservados." },
-    popup: { title: "¿Construimos algo épico?", subtitle: "Completa el formulario y nos pondremos en contacto.", close: "Cerrar" },
+    popup: {
+      title: "¿Construimos algo épico?",
+      subtitle: "Completa el formulario y nos pondremos en contacto.",
+      close: "Cerrar",
+    },
   },
   ar: {
     nav: { services: "الخدمات", portfolio: "المعرض", contact: "اتصل بنا", start: "ابدأ المشروع" },
@@ -277,7 +343,10 @@ export const translations = {
       title1: "عملية",
       title2: "Gaminza",
       steps: [
-        { title: "الاستراتيجية وتجربة المستخدم", desc: "نحلل السوق ونصمم الرحلة المثالية للمستخدم." },
+        {
+          title: "الاستراتيجية وتجربة المستخدم",
+          desc: "نحلل السوق ونصمم الرحلة المثالية للمستخدم.",
+        },
         { title: "تصميم نخبوي", desc: "نصنع واجهات حصرية بتركيز على الجمال والفاعلية في التحويل." },
         { title: "التطوير", desc: "نحوّل التصميم إلى كود عالي الأداء وآمن وجاهز لتوسيع عملك." },
       ],
@@ -306,10 +375,19 @@ export const translations = {
       notInformed: "غير محدد",
     },
     footer: { rights: "جميع الحقوق محفوظة." },
-    popup: { title: "هل نبني شيئًا ملحميًا؟", subtitle: "املأ النموذج أدناه وسنتواصل معك.", close: "إغلاق" },
+    popup: {
+      title: "هل نبني شيئًا ملحميًا؟",
+      subtitle: "املأ النموذج أدناه وسنتواصل معك.",
+      close: "إغلاق",
+    },
   },
   de: {
-    nav: { services: "Leistungen", portfolio: "Portfolio", contact: "Kontakt", start: "Projekt starten" },
+    nav: {
+      services: "Leistungen",
+      portfolio: "Portfolio",
+      contact: "Kontakt",
+      start: "Projekt starten",
+    },
     hero: {
       badge: "Development Studio",
       title1: "Design, das",
@@ -353,9 +431,18 @@ export const translations = {
       title1: "Der",
       title2: "Gaminza-Prozess",
       steps: [
-        { title: "Strategie & UX", desc: "Wir analysieren Ihren Markt und entwerfen die ideale Reise für Ihre Nutzer." },
-        { title: "Elite-Design", desc: "Wir gestalten exklusive Interfaces mit Fokus auf Premium-Ästhetik und Conversion." },
-        { title: "Entwicklung", desc: "Wir verwandeln das Design in performanten, sicheren Code, bereit für die Skalierung Ihres Geschäfts." },
+        {
+          title: "Strategie & UX",
+          desc: "Wir analysieren Ihren Markt und entwerfen die ideale Reise für Ihre Nutzer.",
+        },
+        {
+          title: "Elite-Design",
+          desc: "Wir gestalten exklusive Interfaces mit Fokus auf Premium-Ästhetik und Conversion.",
+        },
+        {
+          title: "Entwicklung",
+          desc: "Wir verwandeln das Design in performanten, sicheren Code, bereit für die Skalierung Ihres Geschäfts.",
+        },
       ],
     },
     contact: {
@@ -377,15 +464,25 @@ export const translations = {
       errorTitle: "Senden fehlgeschlagen.",
       errorDesc: "Versuchen Sie es erneut oder schreiben Sie uns über WhatsApp.",
       successTitle: "Nachricht gesendet!",
-      successDesc: "Wir melden uns in Kürze. In der Zwischenzeit können Sie uns gerne direkt über WhatsApp kontaktieren.",
+      successDesc:
+        "Wir melden uns in Kürze. In der Zwischenzeit können Sie uns gerne direkt über WhatsApp kontaktieren.",
       sendAnother: "Weitere Nachricht senden",
       notInformed: "Nicht angegeben",
     },
     footer: { rights: "Alle Rechte vorbehalten." },
-    popup: { title: "Bauen wir etwas Episches?", subtitle: "Fülle das Formular aus und wir melden uns bei dir.", close: "Schließen" },
+    popup: {
+      title: "Bauen wir etwas Episches?",
+      subtitle: "Fülle das Formular aus und wir melden uns bei dir.",
+      close: "Schließen",
+    },
   },
   ru: {
-    nav: { services: "Услуги", portfolio: "Портфолио", contact: "Контакты", start: "Начать проект" },
+    nav: {
+      services: "Услуги",
+      portfolio: "Портфолио",
+      contact: "Контакты",
+      start: "Начать проект",
+    },
     hero: {
       badge: "Development Studio",
       title1: "Дизайн, который",
@@ -429,9 +526,18 @@ export const translations = {
       title1: "Процесс",
       title2: "Gaminza",
       steps: [
-        { title: "Стратегия и UX", desc: "Мы анализируем ваш рынок и проектируем идеальный путь для вашего пользователя." },
-        { title: "Элитный дизайн", desc: "Создаём эксклюзивные интерфейсы с фокусом на премиальную эстетику и конверсию." },
-        { title: "Разработка", desc: "Превращаем дизайн в производительный, безопасный код, готовый масштабировать ваш бизнес." },
+        {
+          title: "Стратегия и UX",
+          desc: "Мы анализируем ваш рынок и проектируем идеальный путь для вашего пользователя.",
+        },
+        {
+          title: "Элитный дизайн",
+          desc: "Создаём эксклюзивные интерфейсы с фокусом на премиальную эстетику и конверсию.",
+        },
+        {
+          title: "Разработка",
+          desc: "Превращаем дизайн в производительный, безопасный код, готовый масштабировать ваш бизнес.",
+        },
       ],
     },
     contact: {
@@ -453,15 +559,25 @@ export const translations = {
       errorTitle: "Не удалось отправить.",
       errorDesc: "Попробуйте ещё раз или напишите нам в WhatsApp.",
       successTitle: "Сообщение отправлено!",
-      successDesc: "Мы свяжемся с вами в ближайшее время. А пока можете написать нам напрямую в WhatsApp.",
+      successDesc:
+        "Мы свяжемся с вами в ближайшее время. А пока можете написать нам напрямую в WhatsApp.",
       sendAnother: "Отправить другое сообщение",
       notInformed: "Не указано",
     },
     footer: { rights: "Все права защищены." },
-    popup: { title: "Создадим что-то эпичное?", subtitle: "Заполните форму ниже, и мы свяжемся с вами.", close: "Закрыть" },
+    popup: {
+      title: "Создадим что-то эпичное?",
+      subtitle: "Заполните форму ниже, и мы свяжемся с вами.",
+      close: "Закрыть",
+    },
   },
   fr: {
-    nav: { services: "Services", portfolio: "Portfolio", contact: "Contact", start: "Démarrer un projet" },
+    nav: {
+      services: "Services",
+      portfolio: "Portfolio",
+      contact: "Contact",
+      start: "Démarrer un projet",
+    },
     hero: {
       badge: "Development Studio",
       title1: "Un design qui",
@@ -505,9 +621,18 @@ export const translations = {
       title1: "Le processus",
       title2: "Gaminza",
       steps: [
-        { title: "Stratégie & UX", desc: "Nous analysons votre marché et concevons le parcours idéal pour votre utilisateur." },
-        { title: "Design d'élite", desc: "Nous créons des interfaces exclusives axées sur l'esthétique premium et la conversion." },
-        { title: "Développement", desc: "Nous transformons le design en code performant, sécurisé et prêt à faire évoluer votre entreprise." },
+        {
+          title: "Stratégie & UX",
+          desc: "Nous analysons votre marché et concevons le parcours idéal pour votre utilisateur.",
+        },
+        {
+          title: "Design d'élite",
+          desc: "Nous créons des interfaces exclusives axées sur l'esthétique premium et la conversion.",
+        },
+        {
+          title: "Développement",
+          desc: "Nous transformons le design en code performant, sécurisé et prêt à faire évoluer votre entreprise.",
+        },
       ],
     },
     contact: {
@@ -529,15 +654,25 @@ export const translations = {
       errorTitle: "Envoi impossible.",
       errorDesc: "Réessayez ou contactez-nous par WhatsApp.",
       successTitle: "Message envoyé!",
-      successDesc: "Nous vous répondrons bientôt. En attendant, n'hésitez pas à nous contacter directement sur WhatsApp.",
+      successDesc:
+        "Nous vous répondrons bientôt. En attendant, n'hésitez pas à nous contacter directement sur WhatsApp.",
       sendAnother: "Envoyer un autre message",
       notInformed: "Non communiqué",
     },
     footer: { rights: "Tous droits réservés." },
-    popup: { title: "Construisons quelque chose d'épique?", subtitle: "Remplissez le formulaire ci-dessous et nous vous contacterons.", close: "Fermer" },
+    popup: {
+      title: "Construisons quelque chose d'épique?",
+      subtitle: "Remplissez le formulaire ci-dessous et nous vous contacterons.",
+      close: "Fermer",
+    },
   },
   it: {
-    nav: { services: "Servizi", portfolio: "Portfolio", contact: "Contatti", start: "Avvia progetto" },
+    nav: {
+      services: "Servizi",
+      portfolio: "Portfolio",
+      contact: "Contatti",
+      start: "Avvia progetto",
+    },
     hero: {
       badge: "Development Studio",
       title1: "Design che",
@@ -581,9 +716,18 @@ export const translations = {
       title1: "Il processo",
       title2: "Gaminza",
       steps: [
-        { title: "Strategia & UX", desc: "Analizziamo il tuo mercato e progettiamo il percorso ideale per il tuo utente." },
-        { title: "Design d'élite", desc: "Creiamo interfacce esclusive con focus su estetica premium e conversione." },
-        { title: "Sviluppo", desc: "Trasformiamo il design in codice performante, sicuro e pronto per far crescere il tuo business." },
+        {
+          title: "Strategia & UX",
+          desc: "Analizziamo il tuo mercato e progettiamo il percorso ideale per il tuo utente.",
+        },
+        {
+          title: "Design d'élite",
+          desc: "Creiamo interfacce esclusive con focus su estetica premium e conversione.",
+        },
+        {
+          title: "Sviluppo",
+          desc: "Trasformiamo il design in codice performante, sicuro e pronto per far crescere il tuo business.",
+        },
       ],
     },
     contact: {
@@ -605,12 +749,17 @@ export const translations = {
       errorTitle: "Impossibile inviare.",
       errorDesc: "Riprova o contattaci su WhatsApp.",
       successTitle: "Messaggio inviato!",
-      successDesc: "Ti risponderemo presto. Nel frattempo, sentiti libero di contattarci direttamente su WhatsApp.",
+      successDesc:
+        "Ti risponderemo presto. Nel frattempo, sentiti libero di contattarci direttamente su WhatsApp.",
       sendAnother: "Invia un altro messaggio",
       notInformed: "Non specificato",
     },
     footer: { rights: "Tutti i diritti riservati." },
-    popup: { title: "Costruiamo qualcosa di epico?", subtitle: "Compila il modulo qui sotto e ti contatteremo.", close: "Chiudi" },
+    popup: {
+      title: "Costruiamo qualcosa di epico?",
+      subtitle: "Compila il modulo qui sotto e ti contatteremo.",
+      close: "Chiudi",
+    },
   },
 };
 
@@ -635,7 +784,11 @@ export function pathForLang(l: Lang): string {
 
 function detectBrowserLang(): Lang {
   if (typeof navigator === "undefined") return "pt";
-  const raw = (navigator.language || (navigator as unknown as { browserLanguage?: string }).browserLanguage || "pt").toLowerCase();
+  const raw = (
+    navigator.language ||
+    (navigator as unknown as { browserLanguage?: string }).browserLanguage ||
+    "pt"
+  ).toLowerCase();
   const primary = raw.split("-")[0];
   const map: Record<string, Lang> = {
     pt: "pt",
@@ -655,9 +808,10 @@ export function langToHtmlLang(l: Lang) {
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const navigate = useNavigate();
-  const langFromPath = getLangFromPath(pathname);
+  const pathname = usePathname();
+  const router = useRouter();
+  const [, startTransition] = useTransition();
+  const langFromPath = getLangFromPath(pathname || "/");
   const [lang, setLangState] = useState<Lang>(langFromPath ?? "pt");
 
   // Route-driven: whenever the URL prefix changes, sync language.
@@ -671,10 +825,13 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   // First-visit auto-detect: only when on "/" without a stored preference.
   useEffect(() => {
     if (langFromPath) return;
-    const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
+    const saved =
+      typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
     if (isLang(saved)) {
       if (saved !== "pt") {
-        navigate({ to: pathForLang(saved), replace: true });
+        startTransition(() => {
+          router.replace(pathForLang(saved));
+        });
       } else {
         setLangState("pt");
       }
@@ -682,7 +839,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     }
     const detected = detectBrowserLang();
     if (detected !== "pt") {
-      navigate({ to: pathForLang(detected), replace: true });
+      startTransition(() => {
+        router.replace(pathForLang(detected));
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -697,7 +856,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("lang", l);
-    navigate({ to: pathForLang(l) });
+    startTransition(() => {
+      router.push(pathForLang(l));
+    });
   };
 
   return (
