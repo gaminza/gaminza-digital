@@ -1,6 +1,8 @@
 import { ALL_LANGS, SITE_URL, pathForLangSeo, hrefLangFor } from "@/lib/seo";
 
 export async function GET() {
+  const currentDate = new Date().toISOString().split("T")[0];
+
   const urls = ALL_LANGS.map((lang) => {
     const loc = `${SITE_URL}${pathForLangSeo(lang)}`;
     const alternates = ALL_LANGS.map(
@@ -10,6 +12,7 @@ export async function GET() {
     return [
       `  <url>`,
       `    <loc>${loc}</loc>`,
+      `    <lastmod>${currentDate}</lastmod>`,
       alternates,
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/"/>`,
       `    <changefreq>weekly</changefreq>`,
@@ -27,8 +30,8 @@ export async function GET() {
 
   return new Response(xml, {
     headers: {
-      "Content-Type": "application/xml",
-      "Cache-Control": "public, max-age=3600",
+      "Content-Type": "application/xml; charset=utf-8",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400",
     },
   });
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
@@ -10,12 +10,21 @@ const outfit = Outfit({
   variable: "--font-outfit",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#050505",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://gaminza.com"),
   title: "Gaminza | Desenvolvimento de Sites e Landing Pages de Elite",
   description:
     "Agência Gaminza — Criamos Websites, Landing Pages, E-commerces e Web Plataformas de alta performance com design premium e foco em conversão.",
   icons: {
     icon: "/favicon.ico",
+    apple: "/media/gaminza-logo.png",
   },
 };
 

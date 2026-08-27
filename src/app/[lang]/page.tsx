@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/Hero";
-import { getMetadataForLang } from "@/lib/seo";
+import { getMetadataForLang, getJsonLdForLang } from "@/lib/seo";
 import type { Lang } from "@/lib/i18n";
 
 const supportedLangRoutes: Lang[] = ["en", "es", "ar", "de", "ru", "fr", "it"];
@@ -28,9 +28,17 @@ export default async function LangPage({ params }: Props) {
     notFound();
   }
 
+  const jsonLd = getJsonLdForLang(lang as Lang);
+
   return (
-    <main>
-      <Hero />
-    </main>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <main>
+        <Hero />
+      </main>
+    </>
   );
 }
